@@ -1,0 +1,31 @@
+# Ngoc To
+
+Ngoc To's portfolio, an Interactive Developer based in London, Ontario, Canada, with a background in design and computer science. Works with Shopify Theme and App, JavaScript, TypeScript, C#, Java, ASP.NET, React, HTML/CSS/JS, SQL and GraphQL.
+
+- Software Developer at USER1 Subsystem since 2019
+- Builds Shopify apps in TypeScript, handles client feature requests, and does POS migrations, including moving a client's stores from Vend to Shopify POS into one ecosystem
+- Previous studies: Computer Programming and Analysis - CPA3 (2024-2026) at Fanshawe College, Interactive Media at Sheridan College (2018-2019), Web Development at Humber College (2017-2018), Industrial Design at the University of Architecture, Ho Chi Minh City (2012-2016)
+- Languages: Vietnamese, English
+- Contact: [GitHub](https://github.com/NgocTo), [LinkedIn](https://www.linkedin.com/in/ngoc-to), [Email](mailto:baongoc1308@gmail.com)
+
+## Pages
+
+- [Home](https://ngocto.github.io/): Profile summary, skills and education
+- [About](https://ngocto.github.io/about.html): Education and career timeline
+- [Projects](https://ngocto.github.io/projects.html): Web, Unity and Java projects with overviews, features, and challenges and solutions
+
+## Web projects
+
+- [Helpdesk](https://nthelpdesk.azurewebsites.net/): ASP.NET Core MVC help desk app for employee and report management, with Google OAuth login and PDF report generation, deployed on Azure ([source](https://github.com/NgocTo/Helpdesk))
+- [Humber District Hospital](https://humberdistricthospital.azurewebsites.net/): Group project in ASP.NET/C# redesigning a hospital website; Ngoc built the staff and patient portal and the testimonial feature ([source](https://github.com/NgocTo/kdh))
+- [CSS Animation](https://ngocto.github.io/CSS-Animation/): Scene drawn and animated with CSS, with a JavaScript sky colour transition ([source](https://github.com/NgocTo/CSS-Animation))
+
+## Unity games
+
+- [Candy Land](https://narynne.itch.io/candyland): 2D tap-to-flap game with parallax backgrounds ([source](https://github.com/NgocTo/CandyLand))
+- [Ship Assault](https://narynne.itch.io/shipassault): 2D top-down ship shooter with enemy waves and difficulty levels ([source](https://github.com/NgocTo/ShipAssault))
+- [Golf House](https://narynne.itch.io/golfhouse): 3D first-person golf game with obstacles and traps ([source](https://github.com/NgocTo/GolfHouse))
+
+## Optional
+
+- [Student Loan Calculator](https://ngocto.github.io/projects.html#java): Java Swing desktop app

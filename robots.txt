@@ -1,2 +1,12 @@
 User-agent: *
 Disallow: /hobbies.html
+Disallow: /images/
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+Disallow: /hobbies.html
+Disallow: /images/

@@ -1,0 +1,12 @@
+Developer & Designer: Ngoc To
+Role: Software Developer
+Location: London, Ontario, Canada
+GitHub: https://github.com/NgocTo
+LinkedIn: https://www.linkedin.com/in/ngoc-to
+
+Last update: 2026/11/15
+Language: English
+Standards: HTML5, CSS3, JavaScript
+Components: particles.js
+Fonts: Inconsolata, Lato, Noto Serif (Google Fonts)
+Hosting: GitHub Pages
