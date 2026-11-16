@@ -715,6 +715,25 @@ main:before {
   max-width: 600px;
   margin: 1rem 0;
 }
+.timeline__item h2 {
+  text-align: left;
+  background-color: transparent;
+  padding: 0;
+}
+.timeline__date {
+  border-radius: 0 20px 20px 0;
+  display: block;
+  margin-bottom: 0.4em;
+  padding: 0.5rem 1rem;
+  font-family: 'Lato', Arial, sans-serif;
+  font-size: 0.55em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #404564;
+  background-color: #E4A5AF;
+  width: 10rem;
+}
 /* ---- footer ---- */
 footer {
   position: relative;
