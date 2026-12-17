@@ -1,0 +1,783 @@
+/* Art page (hobbies.html) */
+
+/* ---- page ---- */
+main {
+  width: 96%;
+  color: #e9eaf3;
+  background-color: #2b2f4c;
+  overflow: clip;
+}
+main:before {
+  opacity: 0.03;
+}
+main h2 {
+  color: white;
+}
+.wrap.wrap__art-page {
+  --side-space: clamp(0.8rem, 3vw, 2.5rem);
+  justify-items: stretch;
+  max-width: none;
+  padding: 0.7rem var(--side-space) 0;
+}
+/* ---- end page ---- */
+
+/* ---- profile header ---- */
+.profile__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 0.2rem;
+  margin: 0 0 0.4rem;
+}
+.profile__header h2 {
+  margin: 0;
+  font-size: 1.3em;
+  line-height: 1.3;
+  text-align: left;
+}
+.profile__header h2 a, .profile__header h2 a:visited {
+  color: #e4a5af;
+  text-decoration: none;
+}
+.profile__header h2 a:hover {
+  text-decoration: underline;
+}
+.profile__header .profile__contact {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-left: -9px;
+}
+.profile__header .profile__contact a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #e4a5af;
+}
+.profile__header .profile__contact .icon {
+  width: 1.35em;
+  height: 1.35em;
+  margin: 0;
+  fill: #e4a5af;
+}
+.profile__header .profile__contact a:hover .icon {
+  fill: white;
+}
+.profile__header .profile__contact .profile__commission {
+  width: auto;
+  height: auto;
+  margin: 0 -9px 0 auto;
+  border-radius: 20px;
+  padding: 0.3rem 1rem;
+  font-weight: bold;
+  white-space: nowrap;
+  color: #2b2f4c;
+  background-color: #e4a5af;
+}
+.profile__header .profile__contact .profile__commission:hover {
+  background-color: white;
+}
+/* ---- end profile header ---- */
+
+/* ---- artwork item ---- */
+.artwork__item {
+  position: relative;
+  display: block;
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background-color: #e6e7ee;
+  box-shadow: 1px 1px 4px #db8291;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.artwork__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.artwork__item:hover img {
+  transform: scale(1.03);
+}
+.artwork__item:focus-visible, .category__pill:focus-visible, .category__tile:focus-visible {
+  outline: 3px solid #384695;
+  outline-offset: 3px;
+}
+.artwork__info {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.5rem 0.6rem 0.45rem;
+  font-size: 0.8em;
+  line-height: 1.3;
+  color: white;
+  background: linear-gradient(transparent, rgba(50, 55, 87, 0.92));
+  transition: opacity 0.25s;
+}
+.artwork__info b {
+  display: block;
+  font-size: 1.1em;
+}
+/* With a mouse, the title only shows on hover */
+@media (hover: hover) {
+  .artwork__info {
+    opacity: 0;
+  }
+  .artwork__item:hover .artwork__info, .artwork__item:focus-visible .artwork__info {
+    opacity: 1;
+  }
+}
+/* ---- end artwork item ---- */
+
+/* ---- slideshow ---- */
+.slideshow {
+  position: relative;
+  height: min(74vw, 56vh);
+  border-radius: 14px;
+  background-color: #202338;
+  overflow: hidden;
+}
+.artwork__item.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.artwork__item.slide:hover img {
+  transform: none;
+}
+.slide__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.slide__video.active {
+  opacity: 1;
+}
+.slide__caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  border-radius: 0 14px 0 0;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85em;
+  line-height: 1.35;
+  background-color: rgba(32, 35, 56, 0.9);
+  pointer-events: none;
+}
+.slide__caption b {
+  display: block;
+  font-family: 'Noto Serif', Cambria, serif;
+  font-size: 1.35em;
+}
+.slide__thumbnails {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+.slide__thumbnail {
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  padding: 0;
+  background-color: #202338;
+  opacity: 0.6;
+  overflow: hidden;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.slide__thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slide__thumbnail:hover, .slide__thumbnail:focus-visible, .slide__thumbnail.active {
+  opacity: 1;
+}
+.slide__thumbnail:focus-visible {
+  outline: 3px solid white;
+}
+.slide__thumbnail.active {
+  border-color: #e4a5af;
+}
+/* ---- end slideshow ---- */
+
+/* ---- categories ---- */
+.category__container {
+  position: relative;
+  min-height: 100vh;
+  margin: 1.6rem calc(-1 * var(--side-space)) 0;
+  border-radius: 0 0 10px 10px;
+  padding: 1rem var(--side-space) 5rem;
+  color: #333333;
+  background-color: white;
+}
+.category__container h2 {
+  margin: 0.2rem 0 1rem;
+  color: #404564;
+}
+.category__content {
+  scroll-margin-top: 115px;
+}
+
+/* Picture tiles: hidden on phones, where the pills are used instead */
+.category__tiles {
+  display: none;
+  gap: 10px;
+  margin-bottom: 1.4rem;
+}
+.category__tile {
+  position: relative;
+  min-width: 0;
+  height: 140px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  padding: 0;
+  font: inherit;
+  color: white;
+  background-color: #202338;
+  overflow: hidden;
+  cursor: pointer;
+}
+.category__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  transition: transform 0.4s;
+}
+.category__tile:hover img {
+  transform: scale(1.05);
+}
+.category__tile.active {
+  border-color: #db8291;
+  box-shadow: 0 0 0 2px #db8291;
+}
+.category__info {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2rem 0.3rem 0.5rem;
+  font-size: 0.82em;
+  line-height: 1.3;
+  background: linear-gradient(transparent, #202338 65%);
+}
+.category__info b {
+  display: block;
+  font-size: 1.1em;
+}
+
+/* Pills: one row that scrolls sideways and sticks under the navigation */
+.category__pills-container {
+  position: sticky;
+  top: 50px;
+  margin: 0 calc(-1 * var(--side-space)) 0.8rem;
+  z-index: 20;
+}
+.category__pills-container:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), white);
+  pointer-events: none;
+}
+.category__pills-container.end:after {
+  opacity: 0;
+}
+.category__pills {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  background-color: white;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.category__pills::-webkit-scrollbar {
+  display: none;
+}
+.stuck .category__pills {
+  box-shadow: 0 4px 10px rgba(50, 55, 87, 0.12);
+}
+.category__pill {
+  flex: none;
+  border: 2px solid #404564;
+  border-radius: 20px;
+  padding: 0.35rem 1rem;
+  font: inherit;
+  font-weight: bold;
+  color: #404564;
+  background-color: white;
+  cursor: pointer;
+}
+.category__pill:hover {
+  background-color: #f3dade;
+}
+.category__pill.active {
+  color: white;
+  background-color: #404564;
+}
+/* ---- end categories ---- */
+
+/* ---- artwork layouts ---- */
+/* Rows: every picture keeps its own shape (--ratio is set in the HTML) */
+.artwork__rows {
+  --row-height: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.artwork__rows .artwork__item {
+  flex: calc(var(--ratio) * 100) 1 calc(var(--ratio) * var(--row-height));
+  aspect-ratio: var(--ratio);
+}
+.artwork__columns {
+  columns: 2;
+  column-gap: 8px;
+}
+.artwork__columns .artwork__item {
+  width: 100%;
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+.artwork__note {
+  max-width: 38rem;
+  margin: 0 auto 1.2rem;
+  text-align: center;
+}
+/* ---- end artwork layouts ---- */
+
+/* ---- nichijou group ---- */
+.group__members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 10px;
+  margin: 0.4rem 0 1.5rem;
+  text-align: center;
+}
+.group__member {
+  flex: 0 0 calc((100% - 40px) / 5);
+  font-size: 0.85em;
+}
+.group__member .artwork__item {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid #db8291;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.group__member .artwork__item img {
+  object-position: 50% 12%;
+}
+/* ---- end nichijou group ---- */
+
+/* ---- design mosaic ---- */
+.design__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    'twilight twilight'
+    'navi joco'
+    'plug-in drink-menu'
+    'emotes emotes'
+    'badges badges'
+    'banner banner';
+  gap: 8px;
+}
+.design__item {
+  aspect-ratio: 1.08;
+}
+.design__item.twilight {
+  grid-area: twilight;
+  aspect-ratio: 16 / 9;
+}
+.design__item.navi {
+  grid-area: navi;
+  background-color: #d3f0e3;
+}
+.design__item.joco {
+  grid-area: joco;
+  background-color: #ffeec4;
+}
+.design__item.plug-in {
+  grid-area: plug-in;
+  background-color: #fddcf0;
+}
+.design__item.drink-menu {
+  grid-area: drink-menu;
+}
+.design__item.emotes {
+  grid-area: emotes;
+  aspect-ratio: 1.6;
+  background-color: #d9e7ff;
+}
+.design__item.badges {
+  grid-area: badges;
+  aspect-ratio: 1.6;
+  background-color: #eadffb;
+}
+.design__item.banner {
+  grid-area: banner;
+  aspect-ratio: 2.6;
+}
+
+/* The full picture is hidden behind the cut-outs, except on photo tiles */
+.design__item .design__image {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.design__item.photo .design__image {
+  opacity: 1;
+}
+.drink-menu .design__image {
+  object-position: 20% 30%;
+  transform: scale(1.25);
+}
+.design__preview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 11% 14% 20%;
+}
+.artwork__item .design__preview img {
+  min-height: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transform: none;
+}
+.design__preview.stickers {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 4% 5%;
+  padding: 3% 7% 9%;
+}
+.design__item .stickers img {
+  transition: transform 0.3s;
+}
+.design__item:hover .stickers img:nth-child(odd) {
+  transform: rotate(-7deg) scale(1.07);
+}
+.design__item:hover .stickers img:nth-child(even) {
+  transform: rotate(7deg) scale(1.07);
+}
+.design__label {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  border-radius: 14px;
+  padding: 0.05rem 0.6rem;
+  font-size: 0.75em;
+  line-height: 1.5;
+  color: #404564;
+  background-color: rgba(255, 255, 255, 0.92);
+}
+.design__label b {
+  margin-right: 0.4em;
+}
+/* With a mouse, a logo tile shows its whole process board on hover */
+@media (hover: hover) {
+  .design__item.logo .design__image {
+    object-fit: contain;
+    background-color: white;
+    transition: opacity 0.3s;
+    z-index: 1;
+  }
+  .design__item.logo:hover .design__image, .design__item.logo:focus-visible .design__image {
+    opacity: 1;
+    transform: none;
+  }
+  .design__item.logo .design__label {
+    z-index: 2;
+  }
+}
+/* ---- end design mosaic ---- */
+
+/* ---- then & now ---- */
+.compare__container {
+  display: grid;
+  gap: 1.4rem;
+}
+.compare__item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.compare__item figcaption {
+  grid-column: 1 / 3;
+  padding-top: 0.3rem;
+  font-weight: bold;
+  text-align: center;
+}
+.compare__image-container {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.compare__image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.compare__date {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  border-radius: 12px;
+  padding: 0 0.7rem;
+  font-weight: bold;
+  color: white;
+  background-color: #404564;
+}
+/* ---- end then & now ---- */
+
+/* ---- artwork viewer ---- */
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: white;
+  background-color: rgba(32, 35, 56, 0.96);
+  pointer-events: all;
+}
+.viewer[open] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+}
+.viewer__image {
+  max-width: 96vw;
+  max-height: 76dvh;
+  border-radius: 8px;
+}
+.viewer__caption {
+  padding: 0 1rem 5rem;
+  text-align: center;
+}
+.viewer__caption b {
+  display: block;
+  font-size: 1.25em;
+}
+.viewer__control {
+  position: absolute;
+  bottom: 1rem;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: #323757;
+  background-color: #e4a5af;
+  cursor: pointer;
+}
+.viewer__control.prev {
+  left: calc(50% - 4rem);
+}
+.viewer__control.next {
+  right: calc(50% - 4rem);
+}
+.viewer__control.close {
+  top: 1rem;
+  right: 1rem;
+  bottom: auto;
+}
+/* ---- end artwork viewer ---- */
+
+/* ---- laptop ---- */
+@media screen and (min-width: 768px) {
+  main {
+    width: min(94%, 1240px);
+  }
+  .wrap.wrap__art-page {
+    padding-top: 1.2rem;
+  }
+
+  .profile__header {
+    gap: 0.2rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .profile__header h2 {
+    font-size: 1.6em;
+  }
+  .profile__header .profile__contact {
+    gap: 0.3rem;
+    width: auto;
+    margin-left: 0;
+  }
+  .profile__header .profile__contact a {
+    width: 44px;
+    height: 44px;
+  }
+  .profile__header .profile__contact .profile__commission {
+    margin: 0 0 0 0.4rem;
+  }
+
+  .artwork__info {
+    padding: 2rem 1rem 0.7rem;
+    font-size: 1em;
+  }
+
+  .slideshow {
+    height: min(68vh, 660px);
+  }
+  .slide__caption {
+    padding: 0.6rem 1.2rem;
+    font-size: 1em;
+  }
+  .slide__thumbnails {
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .slide__thumbnail {
+    aspect-ratio: 4 / 3;
+    border-width: 3px;
+    border-radius: 14px;
+  }
+
+  .category__container {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+  }
+  .category__tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  /* The pills take no space and appear once the tiles are scrolled away */
+  .category__pills-container {
+    height: 0;
+    margin-bottom: 0;
+  }
+  .category__pills-container:after {
+    display: none;
+  }
+  .category__pills {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    justify-content: safe center;
+    box-shadow: 0 4px 10px rgba(50, 55, 87, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+  .stuck .category__pills {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .artwork__rows {
+    --row-height: 270px;
+    gap: 12px;
+  }
+  .artwork__rows .artwork__item {
+    max-width: calc(var(--ratio) * var(--row-height) * 1.7);
+  }
+  .artwork__columns {
+    columns: 3;
+    column-gap: 12px;
+  }
+  .artwork__columns .artwork__item {
+    margin-bottom: 12px;
+  }
+
+  .group__members {
+    gap: 12px;
+  }
+  .group__member {
+    flex: 0 1 calc((100% - 96px) / 9);
+    font-size: 1em;
+  }
+
+  .design__container {
+    grid-template-columns: 1.6fr 1.6fr 1fr 1fr;
+    grid-template-areas:
+      'twilight twilight navi joco'
+      'twilight twilight plug-in drink-menu'
+      'emotes emotes badges badges'
+      'banner banner banner banner';
+    gap: 12px;
+  }
+  .design__item.twilight, .design__item.badges {
+    aspect-ratio: auto;
+  }
+  .design__item.emotes {
+    aspect-ratio: 2.5;
+  }
+  .design__item.banner {
+    aspect-ratio: 3.6;
+  }
+  .design__label {
+    left: 10px;
+    bottom: 10px;
+    padding: 0.15rem 0.8rem;
+    font-size: 0.85em;
+  }
+
+  .compare__container {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .viewer__image {
+    max-width: min(92vw, 1200px);
+    max-height: 82vh;
+  }
+  .viewer__caption {
+    padding-bottom: 1.5rem;
+  }
+  .viewer__control {
+    top: 50%;
+    bottom: auto;
+  }
+  .viewer__control.prev {
+    left: 1rem;
+  }
+  .viewer__control.next {
+    right: 1rem;
+  }
+}
+
+/* ---- desktop ---- */
+@media screen and (min-width: 1045px) {
+  .category__tiles {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .category__tile {
+    height: 180px;
+  }
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
