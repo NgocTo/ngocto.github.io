@@ -542,6 +542,7 @@ main:before {
 }
 .skill__container {
   display: grid;
+  padding-block: var(--gap-small);
   gap: var(--gap-small);
 }
 .skill__item {
