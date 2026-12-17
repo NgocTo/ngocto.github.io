@@ -96,7 +96,7 @@ table {
   --speed-normal: 0.3s;
   --speed-slow: 0.4s;
 
-  /* Skill progress, changed by scripts.js */
+  /* Skill progress */
   --progress: 0;
 
   scroll-behavior: smooth;
@@ -185,7 +185,7 @@ a, a:visited {
 a:hover {
   color: var(--color-red);
 }
-/* ---- PILL ---- */
+/* ---- pills ---- */
 .pills {
   margin: 0.5rem;
   text-align: right;
@@ -511,7 +511,7 @@ main:before {
   text-transform: uppercase;
 }
 
-/* Base styling for the progress container */
+/* Progress container */
 .progress-container {
   display: flex;
   align-items: center;
@@ -525,7 +525,7 @@ main:before {
 }
 
 .progress-circle {
-  transform: rotate(-85deg); /* Rotate the SVG to start progress from the top */
+  transform: rotate(-85deg);
   position: absolute;
   top: 0;
 }
@@ -534,8 +534,7 @@ main:before {
   fill: none;
   stroke: var(--color-pink-dark);
   stroke-width: 10;
-  stroke-dasharray: 283; /* Circumference of the circle (2 * π * radius) */
-   /*stroke-dashoffset: 283; Start with the stroke hidden */
+  stroke-dasharray: 283; /* 2 * π * radius */
   stroke-dashoffset: calc(283 * (1 - var(--progress)));
   stroke-linecap: round;
   transition: stroke-dashoffset 1.5s ease-in-out 0.5s;

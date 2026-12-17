@@ -56,19 +56,19 @@
   -webkit-user-select: none;
 }
 
-/* Position the "next button" to the right */
+/* Next button */
 .next {
   right: 0;
 }
 
-/* On hover, add a black background color with a little bit see-through */
+/* Button hover */
 .prev:hover,
 .next:hover {
   background-color: color-mix(in srgb, var(--color-black) 80%, transparent);
   color: var(--color-white);
 }
 
-/* Container for image text */
+/* Caption */
 .slide__caption {
   text-align: center;
   background-color: var(--color-navy);

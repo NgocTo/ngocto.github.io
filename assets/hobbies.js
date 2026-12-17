@@ -1,8 +1,4 @@
-// Scripts for the art page (hobbies.html):
-//   1. Slideshow       - the big picture and its row of thumbnails
-//   2. Animation       - "Meant to Be" moves while it is the chosen picture
-//   3. Categories      - picture tiles and pills that switch the gallery
-//   4. Artwork viewer  - the full-screen dialog
+// Art page
 
 const slideshow = document.querySelector('.slideshow');
 const mainPicture = document.querySelector('.slide__image');
@@ -11,7 +7,7 @@ const thumbnails = Array.from(document.querySelectorAll('.slide__thumbnail'));
 const viewer = document.querySelector('.viewer');
 
 
-// ---------- 1. Slideshow ----------
+// ---------- Slideshow ----------
 
 function getSelectedThumbnail() {
   return document.querySelector('.slide__thumbnail.active');
@@ -24,7 +20,6 @@ function selectThumbnail(thumbnail) {
 
   mainPicture.src = `images/art/${thumbnail.dataset.name}.jpg`;
   mainPicture.alt = subtitle ? `${title}, ${subtitle}` : title;
-  // Each thumbnail is already centred on the faces, so reuse its position
   mainPicture.style.objectPosition = image.style.objectPosition;
 
   document.querySelector('.slide__caption b').textContent = title;
@@ -34,7 +29,7 @@ function selectThumbnail(thumbnail) {
   updateAnimation();
 }
 
-// step: 1 for the next picture, -1 for the previous one
+// step: 1 = next, -1 = previous
 function moveSlideshow(step) {
   const current = thumbnails.indexOf(getSelectedThumbnail());
   const next = (current + step + thumbnails.length) % thumbnails.length;
@@ -46,8 +41,7 @@ thumbnails.forEach((thumbnail) => {
 });
 
 
-// ---------- 2. Animation ----------
-// The video sits on top of the still picture, which stays visible until the video plays.
+// ---------- Animation ----------
 
 const ANIMATED_ARTWORK = 'couple_meant-to-be';
 const animation = document.querySelector('.slide__video');
@@ -64,7 +58,7 @@ function updateAnimation() {
   }
 
   if (canShowAnimation() && slideshowOnScreen && !viewer.open) {
-    // Browsers may block autoplay; the still picture is shown instead
+    // Autoplay blocked: fall back to still image
     animation.play().catch(() => {});
   } else {
     animation.pause();
@@ -84,7 +78,7 @@ slideshowObserver.observe(slideshow);
 reducedMotion.addEventListener('change', updateAnimation);
 
 
-// ---------- 3. Categories ----------
+// ---------- Categories ----------
 
 const NAV_HEIGHT = 55;
 const tileGroup = document.querySelector('.category__tiles');
@@ -113,8 +107,7 @@ function centerPill(pill) {
   pillBar.scrollTo({ left, behavior: 'smooth' });
 }
 
-// Desktop: the pills appear once the tiles have scrolled under the navigation.
-// Phone: the tiles are hidden, and the pills only get a shadow when they stick to the top.
+// Sticky pills
 function updateStickyPills() {
   const tilesAreUsed = tileGroup.offsetParent !== null;
   const isStuck = tilesAreUsed
@@ -123,7 +116,7 @@ function updateStickyPills() {
   pillsWrapper.classList.toggle('stuck', isStuck);
 }
 
-// Hide the fade on the right edge when there are no more pills to scroll to
+// Pill overflow fade
 function updatePillFade() {
   const reachedEnd = pillBar.scrollLeft + pillBar.clientWidth > pillBar.scrollWidth - 6;
   pillsWrapper.classList.toggle('end', reachedEnd);
@@ -136,7 +129,7 @@ tiles.forEach((tile) => {
 pills.forEach((pill) => {
   pill.addEventListener('click', () => {
     showCategory(pill.dataset.trigger);
-    // The visitor may be far down the page, so go back to the start of the category
+    // Scroll to category start
     document.querySelector('.category__content:not([hidden])').scrollIntoView({ behavior: 'smooth' });
   });
 });
@@ -148,7 +141,7 @@ updateStickyPills();
 updatePillFade();
 
 
-// ---------- 4. Artwork viewer ----------
+// ---------- Artwork viewer ----------
 
 const SWIPE_DISTANCE = 50;
 const viewerImage = viewer.querySelector('.viewer__image');
@@ -162,14 +155,14 @@ function showInViewer(image) {
   viewerImage.src = image.src;
   viewerImage.alt = image.alt;
 
-  // The alt text is written as "Title, details"
+  // Alt format: "Title, details"
   const [title, ...details] = image.alt.split(', ');
   const titleElement = document.createElement('b');
   titleElement.textContent = title;
   viewerCaption.replaceChildren(titleElement, details.join(', '));
 }
 
-// Artworks of the open category, without the round Nichijou avatars (they repeat the grid)
+// Artworks in the active category, excluding avatars
 function getVisibleArtworks() {
   const artworks = document.querySelectorAll('.category__content:not([hidden]) .artwork__item');
   return Array.from(artworks).filter((artwork) => !artwork.closest('.group__members'));
@@ -185,14 +178,14 @@ function openFromSlideshow() {
 function openFromGallery(artwork) {
   openedFromSlideshow = false;
   viewerArtworks = getVisibleArtworks();
-  // Compare names, because an avatar opens the matching picture in the grid
+  // Match by name to support avatars
   viewerIndex = viewerArtworks.findIndex((item) => item.dataset.name === artwork.dataset.name);
   showInViewer(viewerArtworks[viewerIndex].querySelector('img'));
   viewer.showModal();
   updateAnimation();
 }
 
-// step: 1 for the next artwork, -1 for the previous one
+// step: 1 = next, -1 = previous
 function moveViewer(step) {
   if (openedFromSlideshow) {
     moveSlideshow(step);
@@ -215,7 +208,7 @@ viewer.querySelectorAll('.viewer__control[data-move]').forEach((control) => {
 viewer.querySelector('.close').addEventListener('click', () => viewer.close());
 viewer.addEventListener('close', updateAnimation);
 
-// A click on the dark area around the picture closes the viewer
+// Close on backdrop click
 viewer.addEventListener('click', (event) => {
   if (event.target === viewer) {
     viewer.close();
@@ -227,7 +220,7 @@ viewer.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowRight') moveViewer(1);
 });
 
-// Swipe left or right on touch screens
+// Swipe navigation
 viewer.addEventListener('touchstart', (event) => {
   touchStartX = event.touches[0].clientX;
 }, { passive: true });

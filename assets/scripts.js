@@ -6,10 +6,10 @@ if (introText != undefined) {
   }, 500)
 }
 
-// Skill progress/efficiency
+// Skill progress
 setProgress();
 
-// Show/hide category
+// Category toggle
 const categoryTriggers = document.querySelectorAll('.list-circle__item')
 const categories = document.querySelectorAll('.project__container');
 
@@ -50,13 +50,12 @@ if (progressBar != undefined) {
     let docHeight = document.documentElement.scrollHeight - window.innerHeight;
     let progressHeight = (scrollTop / docHeight) * 100;
 
-    // Update the progress
     progressBar.style.height = `${progressHeight}%`;
     progressPoint.style.top = `${progressHeight}%`;
   });
 }
 
-// Fill ring progress
+// Progress ring
 function setProgress() {
   let progressBars = document.querySelectorAll('.progress');
   let observer = new IntersectionObserver((entries) => {

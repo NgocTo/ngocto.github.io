@@ -1,4 +1,4 @@
-// Show the current year in the footer
+// Footer year
 function setCopyrightYear() {
   let yearText = document.querySelector('.footer__year');
   if (yearText) {

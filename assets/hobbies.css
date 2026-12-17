@@ -1,6 +1,6 @@
-/* Art page (hobbies.html) */
+/* Art page */
 
-/* ---- variables (shared ones are in styles.css) ---- */
+/* ---- variables ---- */
 :root {
   --color-night: #2b2f4c;
   --color-night-dark: #202338;
@@ -78,10 +78,9 @@ main h2 {
   width: 1.35em;
   height: 1.35em;
   margin: 0;
-  fill: var(--color-pink);
 }
 .profile__header .profile__contact a:hover .icon {
-  fill: var(--color-white);
+  color: var(--color-white);
 }
 .profile__header .profile__contact .profile__commission {
   width: auto;
@@ -142,7 +141,7 @@ main h2 {
   display: block;
   font-size: 1.1em;
 }
-/* With a mouse, the title only shows on hover */
+/* Title on hover */
 @media (hover: hover) {
   .artwork__info {
     opacity: 0;
@@ -254,7 +253,7 @@ main h2 {
   scroll-margin-top: calc(var(--nav-height) + 65px);
 }
 
-/* Picture tiles: hidden on phones, where the pills are used instead */
+/* Category tiles */
 .category__tiles {
   display: none;
   gap: var(--gap-small);
@@ -301,7 +300,7 @@ main h2 {
   font-size: 1.1em;
 }
 
-/* Pills: one row that scrolls sideways and sticks under the navigation */
+/* Category pills */
 .category__pills-container {
   position: sticky;
   top: var(--nav-height);
@@ -356,7 +355,7 @@ main h2 {
 /* ---- end categories ---- */
 
 /* ---- artwork layouts ---- */
-/* Rows: every picture keeps its own shape (--ratio is set in the HTML) */
+/* Justified rows */
 .artwork__rows {
   --row-height: 150px;
   display: flex;
@@ -458,7 +457,7 @@ main h2 {
   aspect-ratio: 2.6;
 }
 
-/* The full picture is hidden behind the cut-outs, except on photo tiles */
+/* Full image */
 .design__item .design__image {
   position: absolute;
   inset: 0;
@@ -513,7 +512,7 @@ main h2 {
 .design__label b {
   margin-right: 0.4em;
 }
-/* With a mouse, a logo tile shows its whole process board on hover */
+/* Process board on hover */
 @media (hover: hover) {
   .design__item.logo .design__image {
     object-fit: contain;
@@ -688,7 +687,7 @@ main h2 {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
   }
-  /* The pills take no space and appear once the tiles are scrolled away */
+  /* Sticky pills */
   .category__pills-container {
     height: 0;
     margin-bottom: 0;
