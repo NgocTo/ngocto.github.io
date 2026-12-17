@@ -1,4 +1,5 @@
 .slideshow {
+  display: block;
   position: relative;
 }
 
@@ -54,6 +55,11 @@
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.slide__control .icon {
+  width: 1.1em;
+  height: 1.1em;
 }
 
 /* Next button */

@@ -571,7 +571,7 @@ main h2 {
 
 /* ---- artwork viewer ---- */
 .viewer {
-  width: 100vw;
+  width: 100%;
   height: 100dvh;
   max-width: none;
   max-height: none;
@@ -603,6 +603,8 @@ main h2 {
 .viewer__control {
   position: absolute;
   bottom: 1rem;
+  display: grid;
+  place-items: center;
   width: 3rem;
   height: 3rem;
   border: 0;
@@ -611,6 +613,10 @@ main h2 {
   color: var(--color-navy-dark);
   background-color: var(--color-pink);
   cursor: pointer;
+}
+.viewer__control .icon {
+  width: 1.1em;
+  height: 1.1em;
 }
 .viewer__control.prev {
   left: calc(50% - 4rem);

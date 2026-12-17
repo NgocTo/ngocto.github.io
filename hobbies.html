@@ -502,9 +502,21 @@
   <dialog class="viewer" aria-label="Artwork viewer">
     <img class="viewer__image" alt="">
     <p class="viewer__caption"></p>
-    <button type="button" class="prev viewer__control" data-move="-1" aria-label="Previous">&#8249;</button>
-    <button type="button" class="next viewer__control" data-move="1" aria-label="Next">&#8250;</button>
-    <button type="button" class="close viewer__control" aria-label="Close">&times;</button>
+    <button type="button" class="prev viewer__control" data-move="-1" aria-label="Previous">
+      <svg class="icon" aria-hidden="true" focusable="false">
+        <use href="images/icons.svg#icon-arrow-left"></use>
+      </svg>
+    </button>
+    <button type="button" class="next viewer__control" data-move="1" aria-label="Next">
+      <svg class="icon" aria-hidden="true" focusable="false">
+        <use href="images/icons.svg#icon-arrow-right"></use>
+      </svg>
+    </button>
+    <button type="button" class="close viewer__control" aria-label="Close">
+      <svg class="icon" aria-hidden="true" focusable="false">
+        <use href="images/icons.svg#icon-close"></use>
+      </svg>
+    </button>
   </dialog>
 
   <!-- JS -->
