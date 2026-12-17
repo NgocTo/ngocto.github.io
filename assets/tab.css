@@ -5,26 +5,26 @@
 }
 .tab__links {
   display: inline-block;
-  background-color: lightgray;
+  background-color: var(--color-gray);
 }
 
 .tab__link {
   display: inline-block;
   padding: 5px 10px;
   cursor: pointer;
-  transition: background-color .2s;
+  transition: background-color var(--speed-fast);
   font-weight: bold;
-  font-family: 'Noto Serif', Cambria, serif;
-  background-color: lightgray;
+  font-family: var(--font-title);
+  background-color: var(--color-gray);
 }
 
 .tab__link.active {
-  background-color: #e5e5e5;
+  background-color: var(--color-gray-light);
 }
 
 
 .tab__link:hover {
-  background-color: #F5F5F5;
+  background-color: var(--color-page);
 }
 
 .tab__content {

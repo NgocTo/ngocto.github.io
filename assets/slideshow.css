@@ -40,8 +40,8 @@
 .next {
   position: absolute;
   top: 36%;
-  color: white;
-  background-color: #404564d4;
+  color: var(--color-white);
+  background-color: color-mix(in srgb, var(--color-navy) 83%, transparent);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -64,17 +64,17 @@
 /* On hover, add a black background color with a little bit see-through */
 .prev:hover,
 .next:hover {
-  background-color: rgba(0, 0, 0, 0.8);
-  color: white;
+  background-color: color-mix(in srgb, var(--color-black) 80%, transparent);
+  color: var(--color-white);
 }
 
 /* Container for image text */
 .slide__caption {
   text-align: center;
-  background-color: #404564;
+  background-color: var(--color-navy);
   margin-bottom: 0.5rem;
   padding: 0.1rem;
-  color: white;
+  color: var(--color-white);
 }
 
 
@@ -88,7 +88,7 @@
 
 .slide__thumbnail {
   opacity: 0.6;
-  transition: opacity .2s;
+  transition: opacity var(--speed-fast);
   cursor: pointer;
   border: 2px solid transparent;
 }
@@ -99,5 +99,5 @@
 }
 
 .slide__thumbnail.active {
-  border: 2px solid #404564;
+  border: 2px solid var(--color-navy);
 }
