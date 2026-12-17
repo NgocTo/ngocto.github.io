@@ -9,7 +9,6 @@ if (introText != undefined) {
 // Skill progress/efficiency
 setProgress();
 
-
 // Show/hide category
 const categoryTriggers = document.querySelectorAll('.list-circle__item')
 const categories = document.querySelectorAll('.project__container');
@@ -31,7 +30,6 @@ categoryTriggers.forEach((trigger) => {
   })
 });
 
-// Handle URL hash to show category on page load and hash change
 function handleHashChange() {
   let hash = window.location.hash.substring(1);
   if (hash) {
@@ -39,12 +37,9 @@ function handleHashChange() {
   }
 }
 
-// Show category on page load if hash exists
 handleHashChange();
 
-// Listen for hash changes (back/forward buttons, link clicks)
 window.addEventListener('hashchange', handleHashChange);
-
 
 // Scroll animation
 let progressBar = document.querySelector('.timeline__progress');
@@ -61,12 +56,20 @@ if (progressBar != undefined) {
   });
 }
 
+// Fill ring progress
 function setProgress() {
   let progressBars = document.querySelectorAll('.progress');
-  progressBars.forEach(progressBar => {
-    if (progressBar.checkVisibility())
-      progressBar.style.setProperty('--progress', progressBar.getAttribute('data-efficiency'));
-  });
+  let observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        let progressBar = entry.target.querySelector('.progress');
+        progressBar.style.setProperty('--progress', progressBar.getAttribute('data-efficiency'));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  progressBars.forEach((progressBar) => observer.observe(progressBar.closest('.progress-container')));
 }
 
 function typeWriter(text, container, i) {

@@ -1,6 +1,6 @@
 # Ngoc To
 
-Ngoc To's portfolio, an Interactive Developer based in London, Ontario, Canada, with a background in design and computer science. Works with Shopify Theme and App, JavaScript, TypeScript, C#, Java, ASP.NET, React, HTML/CSS/JS, SQL and GraphQL.
+Ngoc To's portfolio, an Interactive Developer based in London, Ontario, Canada, with a background in design and computer science. Main skills: Shopify (apps, themes and POS migration), workflow integration (stores, tools and GraphQL APIs) and front end (HTML, CSS, JavaScript, TypeScript, React). Also works with C# and ASP.NET on the back end, and SQL and NoSQL databases.
 
 - Software Developer at USER1 Subsystem since 2019
 - Builds Shopify apps in TypeScript, handles client feature requests, and does POS migrations, including moving a client's stores from Vend to Shopify POS into one ecosystem

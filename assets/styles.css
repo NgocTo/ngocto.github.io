@@ -496,10 +496,6 @@ main:before {
 .list-circle__item {
   position: relative;
 }
-.list-circle__item .icon-background {
-  width: 100px;
-  height: 100px;
-}
 .list-circle__text {
   position: absolute;
   top: 50%;
@@ -543,6 +539,52 @@ main:before {
   stroke-dashoffset: calc(283 * (1 - var(--progress)));
   stroke-linecap: round;
   transition: stroke-dashoffset 1.5s ease-in-out 0.5s;
+}
+.skill__container {
+  display: grid;
+  gap: var(--gap-small);
+}
+.skill__item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.skill__item .progress-container {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 68px;
+}
+.skill__item .icon-background {
+  width: 100%;
+  height: 100%;
+}
+.skill__icon {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  color: var(--color-navy);
+}
+.skill__info {
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+.skill__info b {
+  display: block;
+  font-size: 1.2em;
+  color: var(--color-navy);
+}
+.skill__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 1rem 0;
+}
+.skill__pill {
+  border: 2px solid var(--color-pink);
+  border-radius: var(--radius-large);
+  padding: 0 0.7rem;
+  font-size: 0.9em;
 }
 /* ---- end skills section ---- */
 
