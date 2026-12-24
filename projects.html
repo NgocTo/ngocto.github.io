@@ -46,6 +46,122 @@
         <div id="web" class="project__container" data-target="webapp">
           <h3>Web Application</h3>
           <div class="project__item card">
+            <h4 class="project__title">Navi</h4>
+            <div class="pills">
+              <div class="pill">React</div>
+              <div class="pill">Leaflet</div>
+              <div class="pill">QGIS</div>
+              <div class="pill">ASP.NET</div>
+              <div class="pill">PostGIS</div>
+            </div>
+            <slide-show class="slideshow">
+              <div class="slide active">
+                <img src="images/web-navi.png" alt="Navi project Desktop and Mobile view">
+              </div>
+              <div class="slide">
+                <img src="images/web-navi-mobile.png" alt="Route form, indoor route, landmark details and dark mode">
+              </div>
+              <div class="slide">
+                <img src="images/web-navi-data.png" alt="Campus map data, from Illustrator file to GeoJSON to app">
+              </div>
+              <div class="slide">
+                <img src="images/web-navi-stylekit.png" alt="Style kit">
+              </div>
+
+              <div class="slide__controls">
+                <a class="prev slide__control" data-move="-1" aria-label="Previous">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="images/icons.svg#icon-arrow-left"></use>
+                  </svg>
+                </a>
+                <a class="next slide__control" data-move="1" aria-label="Next">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="images/icons.svg#icon-arrow-right"></use>
+                  </svg>
+                </a>
+              </div>
+
+              <div class="slide__caption">
+                <p id="caption"></p>
+              </div>
+
+              <div class="slide__thumbnails">
+                <div class="slide__thumbnail" data-index="0">
+                  <img src="images/web-navi.png" alt="navi app thumbnail">
+                </div>
+                <div class="slide__thumbnail" data-index="1">
+                  <img src="images/web-navi-mobile.png" alt="navi mobile screens thumbnail">
+                </div>
+                <div class="slide__thumbnail" data-index="2">
+                  <img src="images/web-navi-data.png" alt="navi map data thumbnail">
+                </div>
+                <div class="slide__thumbnail" data-index="3">
+                  <img src="images/web-navi-stylekit.png" alt="navi style kit thumbnail">
+                </div>
+              </div>
+            </slide-show>
+
+            <div class="project__info">
+              <n-tab class="tab">
+                <div class="tab__links">
+                  <div class="tab__link active" data-trigger="overview">Overview</div>
+                  <div class="tab__link" data-trigger="feature">MVP Features</div>
+                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
+                </div>
+                <div class="tab__content active" data-target="overview">
+                  <p>Navi is a wayfinding web app for Fanshawe College's London campus, built by team 4D of four members. It helps students get to their next class on time, and it can keep them indoors when the weather is bad.</p>
+                  <p>Regular map apps only know the streets around campus. From Building G to Building M, Google Maps suggested a 400 m walk outside. Navi goes through the buildings in 177 m, about 3 minutes.</p>
+                  <p>I was responsible for the map data and the UI/UX across the app.</p>
+                </div>
+                <div class="tab__content" data-target="feature">
+                  <ul>
+                    <li>Interactive campus map with colour-coded buildings, on mobile and desktop</li>
+                    <li>Shortest route between buildings and landmarks, with distance and walking time</li>
+                    <li>Indoor preferred option</li>
+                    <li>Current location tracking and routing</li>
+                    <li>Landmark filters and place details</li>
+                    <li>Recent trips</li>
+                    <li>Admin page to activate or deactivate doorways</li>
+                  </ul>
+                  <h5 class="tab__title">My role</h5>
+                  <ul>
+                    <li><b>Data:</b> researched QGIS, converted the campus Illustrator map to GeoJSON, and proposed QGIS with PostgreSQL to get real-world locations into the database</li>
+                    <li><b>UI/UX:</b> designed the interface for all user stories, from the logo to the mobile and desktop layouts</li>
+                    <li><b>Front end:</b> built the base map and shared components for the team, such as the blueprint background, legend, chips, icons and toast messages, and refactored existing code</li>
+                  </ul>
+                </div>
+                <div class="tab__content" data-target="challenge">
+                  <h5 class="tab__title">Turning a Drawing into Map Data</h5>
+                  <p><b>Challenges: </b>We first asked the school for the interior plans, but there were too many of them and the structures were too complex to use. The public campus map was simpler, but it was full of extra elements, and its shapes had no real-world coordinates.</p>
+                  <p><b>Solutions: </b>I switched to the public map and tried various ways to clean it up until I had only the layers we needed. I also proposed using QGIS with PostgreSQL, which is how we got real-world locations into the project. I then cleaned up the room blocks and landmarks our team had mapped so they lined up with the map. The result covers 19 buildings, 88 room blocks and 43 landmarks. The app draws the map from this data, and the same data was used to seed the PostGIS database.</p>
+
+                  <h5 class="tab__title">Making the Route Easy to Read</h5>
+                  <p><b>Challenges: </b>We first planned to use different colours for the indoor and outdoor parts of a route. On a map that is already colour-coded, that would be hard to read, especially for colour-blind users or on a phone in sunlight.</p>
+                  <p><b>Solutions: </b>I used line styles instead of colours: solid for outdoor, dashed for indoor, and dotted for the walk to the nearest point. I also softened the building colours and faded the base map, so the route stands out.</p>
+
+                  <h5 class="tab__title">Fitting Everything on a Small Screen</h5>
+                  <p><b>Challenges: </b>The route form, recent trips, route details and place details all needed space, but on a phone they would cover the map.</p>
+                  <p><b>Solutions: </b>I compared several mockups for each part before building them. The form collapses into a small bar when it's not in use, and details open in a pull-up drawer that can be pulled down to a short preview. I replaced the drawer's close button with a Go button, because tapping the map already closes it. Recent trips are a short list inside the form, so one tap repeats the whole trip.</p>
+
+                  <h5 class="tab__title">Deciding What to Show First</h5>
+                  <p><b>Challenges: </b>Routes and places started with the same layout, with the building name as the title. It worked for a building, but not for a route.</p>
+                  <p><b>Solutions: </b>I separated them by what the user wants to know. A route starts with the walking time and distance, while a place starts with its name and location.</p>
+
+                  <h5 class="tab__title">Making Landmarks Visible but Not Distracting</h5>
+                  <p><b>Challenges: </b>The outlined icons I liked best looked too weak on the map, and their colours washed out in dark mode. With 43 landmarks, the map also got crowded.</p>
+                  <p><b>Solutions: </b>I kept the outlined style, but thickened the lines and gave each type its own background colour, which turns solid when selected. When the map is zoomed out, the icons become small coloured dots.</p>
+
+                  <h5 class="tab__title">One Design for Many Features</h5>
+                  <p><b>Challenges: </b>Four people were building features at the same time, and every screen had to work on both a phone and a desktop.</p>
+                  <p><b>Solutions: </b>I set up reusable components that everyone could build with. For example, my teammates used my blueprint background and logo title for the landing, login and 404 pages, and my chips and icons for the landmark filters.</p>
+                </div>
+              </n-tab>
+            </div>
+            <div class="project__info project__links">
+              <a href="https://test.navi4d.world/" target="_blank">See project</a>
+            </div>
+          </div>
+          <div class="project__item card">
             <h4 class="project__title">Helpdesk</h4>
             <div class="pills">
               <div class="pill">ASP.NET</div>
