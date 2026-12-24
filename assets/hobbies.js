@@ -1,4 +1,4 @@
-// Art page
+// Hobbies page
 
 const slideshow = document.querySelector('.slideshow');
 const mainPicture = document.querySelector('.slide__image');
@@ -73,7 +73,6 @@ function updateAnimationToggle() {
   animationToggle.setAttribute('aria-label', pausedByUser ? 'Play animation' : 'Pause animation');
 }
 
-// Falls back to the still image, and lets the visitor start the animation
 function handleBlockedAutoplay(error) {
   if (error.name !== 'NotAllowedError') return;
   pausedByUser = true;
@@ -118,12 +117,10 @@ function showCategory(category) {
   centerInRow(pillBar, pill, getScrollBehavior());
 }
 
-// Opens the category when the browser's find in page locates text in it
 panels.forEach((panel) => {
   panel.addEventListener('beforematch', () => showCategory(panel.dataset.target));
 });
 
-// Sticky pills
 function updateStickyPills() {
   const tilesAreUsed = tileGroup.offsetParent !== null;
   const isStuck = tilesAreUsed
@@ -132,7 +129,6 @@ function updateStickyPills() {
   pillsWrapper.classList.toggle('stuck', isStuck);
 }
 
-// Pill overflow fade
 function updatePillFade() {
   const reachedEnd = pillBar.scrollLeft + pillBar.clientWidth > pillBar.scrollWidth - 6;
   pillsWrapper.classList.toggle('end', reachedEnd);
@@ -145,7 +141,6 @@ tiles.forEach((tile) => {
 pills.forEach((pill) => {
   pill.addEventListener('click', () => {
     showCategory(pill.dataset.trigger);
-    // Scroll to category start
     document.querySelector('.category__content:not([hidden])').scrollIntoView({ behavior: getScrollBehavior() });
   });
 });
@@ -178,7 +173,7 @@ function showInViewer(image) {
   viewerCaption.replaceChildren(titleElement, details.join(', '));
 }
 
-// Artworks in the active category, excluding avatars
+// Excludes avatars
 function getVisibleArtworks() {
   const artworks = document.querySelectorAll('.category__content:not([hidden]) .artwork__item');
   return Array.from(artworks).filter((artwork) => !artwork.closest('.group__members'));
@@ -224,7 +219,6 @@ viewer.querySelectorAll('.viewer__control[data-move]').forEach((control) => {
 viewer.querySelector('.close').addEventListener('click', () => viewer.close());
 viewer.addEventListener('close', updateAnimation);
 
-// Close on backdrop click
 viewer.addEventListener('click', (event) => {
   if (event.target === viewer) {
     viewer.close();
@@ -236,7 +230,6 @@ viewer.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowRight') moveViewer(1);
 });
 
-// Swipe navigation
 viewer.addEventListener('touchstart', (event) => {
   touchStartX = event.touches[0].clientX;
 }, { passive: true });

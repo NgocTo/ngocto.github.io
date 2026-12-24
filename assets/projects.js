@@ -12,7 +12,7 @@ customElements.get('project-select') || customElements.define('project-select',
       this.types = this.querySelector('.filter__types');
       this.projects = [...this.querySelectorAll('.project')].map(element => this.readProject(element));
 
-      // Small screens show the projects as a list, matching the phone styles in projects.css
+      // Keep in sync with the small screen breakpoint in projects.css
       this.smallScreen = window.matchMedia('(width < 801px)');
 
       this.createRoster();
@@ -44,7 +44,7 @@ customElements.get('project-select') || customElements.define('project-select',
       };
     }
 
-    // The thumbnail is the 240px version of the banner image
+    // Requires a -240.webp version of each banner image
     getThumbnail (element) {
       const image = element.querySelector('.project__image img').getAttribute('src');
       return image.replace(/-\d+\.webp$/, '-240.webp');
@@ -57,7 +57,7 @@ customElements.get('project-select') || customElements.define('project-select',
     createRoster () {
       this.track = document.createElement('div');
       this.track.className = 'roster__track';
-      this.track.innerHTML = '<svg class="roster__lines" aria-hidden="true"></svg>';
+      this.track.innerHTML = '<svg class="roster__lines stars" aria-hidden="true"></svg>';
       this.lines = this.track.querySelector('.roster__lines');
 
       this.projects.forEach(project => {
@@ -76,19 +76,17 @@ customElements.get('project-select') || customElements.define('project-select',
         <span class="roster__name">${project.title}</span>
       `;
       button.addEventListener('click', () => {
-        // Selecting a dimmed project clears the filter
         if (!this.isMatch(project)) this.setTag('');
         this.selectProject(project);
       });
       return button;
     }
 
-    // On small screens, each project opens and closes under a row with its name
     createList () {
       this.projects.forEach(project => {
         const row = document.createElement('h2');
         row.className = 'project__row';
-        row.innerHTML = '<button type="button" class="project__toggle"><svg class="project__star" aria-hidden="true"></svg></button>';
+        row.innerHTML = '<button type="button" class="project__toggle"><svg class="project__star stars" aria-hidden="true"></svg></button>';
 
         project.toggle = row.querySelector('.project__toggle');
         project.star = row.querySelector('.project__star');
@@ -103,13 +101,13 @@ customElements.get('project-select') || customElements.define('project-select',
       const skills = this.getUsedTags(this.dataset.skills);
 
       this.types.append(...types.map(tag => this.createTag(tag)));
+      [...this.types.children].forEach(tab => tab.classList.add('slanted'));
       this.filter.querySelector('.filter__skills').append(
         this.createSkillSelect(skills),
         ...skills.map(tag => this.createTag(tag))
       );
     }
 
-    // Replaces the skill tags on small screens
     createSkillSelect (skills) {
       const label = document.createElement('label');
       label.className = 'filter__select';
@@ -121,7 +119,6 @@ customElements.get('project-select') || customElements.define('project-select',
       return label;
     }
 
-    // Leaves out tags that no project uses
     getUsedTags (list) {
       return this.splitList(list).filter(tag => {
         return this.projects.some(project => project.tags.includes(tag));
@@ -131,7 +128,7 @@ customElements.get('project-select') || customElements.define('project-select',
     createTag (tag) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'filter__tag';
+      button.className = 'filter__tag tap-area';
       button.textContent = tag;
       button.addEventListener('click', () => {
         const isCleared = tag === 'All' || tag === this.currentTag;
@@ -141,7 +138,6 @@ customElements.get('project-select') || customElements.define('project-select',
       return button;
     }
 
-    // Opens the project when the browser's find in page locates text in it
     watchSearch (project) {
       project.sections.forEach(section => {
         section.addEventListener('beforematch', () => {
@@ -152,7 +148,6 @@ customElements.get('project-select') || customElements.define('project-select',
       });
     }
 
-    // Adds a background to the tabs while they stay below the navigation
     watchStickyTabs () {
       const navHeight = document.querySelector('header nav').offsetHeight;
       const observer = new IntersectionObserver(([entry]) => {
@@ -171,7 +166,6 @@ customElements.get('project-select') || customElements.define('project-select',
       return this.projects.filter(project => this.isMatch(project));
     }
 
-    // Applies the tag, then replaces the selected project if it no longer matches
     filterBy (tag) {
       this.setTag(tag);
 
@@ -205,7 +199,7 @@ customElements.get('project-select') || customElements.define('project-select',
     }
 
     /* ---- project row ---- */
-    // When the row is wider than the screen, matching projects move to the front to stay in view
+    // Matching projects move to the front when the row overflows
     arrangeRoster () {
       const isScrollable = this.track.offsetWidth > this.roster.clientWidth;
       const others = this.projects.filter(project => !this.isMatch(project));
@@ -242,7 +236,7 @@ customElements.get('project-select') || customElements.define('project-select',
         return `<line x1="${start.x}" y1="${start.y}" x2="${end.x}" y2="${end.y}"/>`;
       });
       const circles = points.map(({ project, x, y }) => {
-        return `<circle cx="${x}" cy="${y}" r="5" class="${this.getStarState(project)}"/>`;
+        return `<circle cx="${x}" cy="${y}" class="${this.getStarState(project)}"/>`;
       });
 
       this.lines.innerHTML = [...lines, ...circles].join('');
@@ -254,14 +248,12 @@ customElements.get('project-select') || customElements.define('project-select',
       return this.currentTag ? 'match' : '';
     }
 
-    // Pairs each point with the next one in its group
     linkPoints (points) {
       return this.groupPoints(points).flatMap(group => {
         return group.slice(1).map((end, i) => [group[i], end]);
       });
     }
 
-    // Links the matching projects, or projects of the same type when no tag is selected
     groupPoints (points) {
       if (this.currentTag) {
         return [points.filter(({ project }) => this.isMatch(project))];
@@ -284,7 +276,6 @@ customElements.get('project-select') || customElements.define('project-select',
     }
 
     updateList () {
-      // Large screens always show the selected project
       const isListOpen = this.isOpen || !this.smallScreen.matches;
 
       this.classList.toggle('open', isListOpen);
@@ -299,7 +290,7 @@ customElements.get('project-select') || customElements.define('project-select',
       this.drawStars();
     }
 
-    // Slides the banner content in. CSS animations do not restart inside searchable hidden content
+    // CSS animations do not restart inside hidden="until-found" content
     playEntrance (project) {
       if (reducedMotion.matches) return;
 
@@ -311,7 +302,6 @@ customElements.get('project-select') || customElements.define('project-select',
       });
     }
 
-    // Each row draws its own star and the line down to the next one
     drawStars () {
       const positions = [31, 45, 27, 41];
       const points = this.getMatches().map((project, i) => ({
@@ -320,7 +310,8 @@ customElements.get('project-select') || customElements.define('project-select',
       }));
 
       points.forEach(({ project, x }) => {
-        project.star.innerHTML = `<circle cx="${x}" cy="50%" r="5"/>`;
+        const state = project.element.classList.contains('open') ? 'selected' : '';
+        project.star.innerHTML = `<circle cx="${x}" cy="50%" class="${state}"/>`;
       });
       this.linkPoints(points).forEach(([start, end]) => {
         const line = `<line x1="${start.x}" y1="50%" x2="${end.x}" y2="150%"/>`;
@@ -332,7 +323,6 @@ customElements.get('project-select') || customElements.define('project-select',
     selectProject (selected) {
       this.currentProject = selected;
 
-      // The selected tab uses the same colour as the project banner
       const color = selected.element.style.getPropertyValue('--project-color');
       this.style.setProperty('--current-color', color);
 
@@ -365,7 +355,7 @@ customElements.get('project-select') || customElements.define('project-select',
       if (isFocused) next.button.focus({ preventScroll: true });
     }
 
-    // Opens the project in the URL hash. data-hash supports links to the previous category sections
+    // data-hash supports links to the previous category sections
     openFromHash () {
       const hash = window.location.hash.substring(1);
       if (!hash) return;

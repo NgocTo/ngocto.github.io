@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <!-- Prevents a flash of the wrong theme. Keep above the stylesheets -->
+  <script>
+    document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+  </script>
   <meta name="theme-color" content="#404564">
   <meta name="author" content="Ngoc To">
   <meta name="description" content="Illustrations by Ngoc To: characters, chibi, backgrounds, logos and emotes.">
@@ -27,7 +32,7 @@
   
 </head>
 <body>
-  <!-- particles.js container -->
+  <!-- Drawn by app.js -->
   <div id="particles-js" aria-hidden="true"></div>
   <header>
     <nav aria-label="Main navigation">
@@ -65,7 +70,7 @@
               <use href="images/icons.svg?v=2#icon-cara"></use>
             </svg>
           </a>
-          <a class="profile__commission" href="https://vgen.co/Narynne">Commission me</a>
+          <a class="profile__commission tap-area" href="https://vgen.co/Narynne">Commission me</a>
         </div>
       </section>
       <div>
@@ -466,8 +471,8 @@
                 <span class="artwork__info"><b>Nari</b>Traced study, after Ruby from Oshi no Ko</span>
               </button>
               <button type="button" class="artwork__item zoom" data-name="study_fatal" style="--ratio: 1.7778">
-                <img src="images/art/study_fatal.jpg" srcset="images/art/small/study_fatal.jpg 800w, images/art/study_fatal.jpg 1600w" sizes="auto, (min-width: 768px) 400px, 50vw" alt="Fatal, Coloring and background only, Oshi no Ko season 2" width="1600" height="900" loading="lazy">
-                <span class="artwork__info"><b>Fatal</b>Coloring and background only, Oshi no Ko season 2</span>
+                <img src="images/art/study_fatal.jpg" srcset="images/art/small/study_fatal.jpg 800w, images/art/study_fatal.jpg 1600w" sizes="auto, (min-width: 768px) 400px, 50vw" alt="Fatal, Colouring and background only, Oshi no Ko season 2" width="1600" height="900" loading="lazy">
+                <span class="artwork__info"><b>Fatal</b>Colouring and background only, Oshi no Ko season 2</span>
               </button>
             </div>
           </div>

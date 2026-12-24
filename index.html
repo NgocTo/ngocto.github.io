@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <!-- Prevents a flash of the wrong theme. Keep above the stylesheets -->
+  <script>
+    document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+  </script>
   <meta name="theme-color" content="#404564">
   <meta name="author" content="Ngoc To">
   <meta name="description" content="Software developer building Shopify apps, workflow integrations and front ends, with a focus on user experience.">    
@@ -26,7 +31,7 @@
   
 </head>
 <body>
-  <!-- particles.js container -->
+  <!-- Drawn by app.js -->
   <div id="particles-js" aria-hidden="true"></div>
   <header>
     <nav aria-label="Main navigation">

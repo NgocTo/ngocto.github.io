@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <!-- Prevents a flash of the wrong theme. Keep above the stylesheets -->
+  <script>
+    document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+  </script>
   <meta name="theme-color" content="#404564">
   <meta name="author" content="Ngoc To">
   <meta name="description" content="The path of Ngoc To from industrial design in Vietnam to software development in Canada.">
@@ -18,15 +23,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
   <!-- CSS -->
   <link rel="stylesheet" href="assets/styles.css" media="all">
+  <link rel="stylesheet" href="assets/about.css" media="all">
   <!-- JS -->
   <script defer src="assets/site.js"></script>
   <script defer src="assets/lib/particles.min.js"></script>
   <script defer src="assets/app.js"></script>
-  <script defer src="assets/scripts.js"></script>
+  <script defer src="assets/timeline.js"></script>
   
 </head>
 <body>
-  <!-- particles.js container -->
+  <!-- Drawn by app.js -->
   <div id="particles-js" aria-hidden="true"></div>
   <header>
     <nav aria-label="Main navigation">
@@ -39,39 +45,53 @@
     </nav>
   </header>
   <main>
-    <h1 class="visually-hidden">About Ngoc To</h1>
     <div class="wrap wrap__about-page">
-      <div class="timeline__container">
-        <div class="timeline__progress-container" aria-hidden="true">
-          <div class="timeline__progress"></div>
-          <div class="timeline__point"></div>
-        </div>
+      <h1>About me</h1>
+      <star-timeline class="timeline">
         <section class="timeline__item card">
-          <h2><span class="timeline__date">2012-2016</span> Foundations in Design</h2>
-          <div>I began my academic journey in industrial design at the University of Architecture in Ho Chi Minh City, Vietnam. This period allowed me to acquire the design principles as well as learning the design tools and creating products for the user. My studies provided a solid foundation in aesthetic and creativity, skills that I would later build upon in my career.</div>
+          <h2>
+            <span class="timeline__date slanted">2012-2016</span>
+            Foundations in Design
+          </h2>
+          <p>I began my academic journey in industrial design at the University of Architecture in Ho Chi Minh City, Vietnam. This period allowed me to acquire the design principles as well as learning the design tools and creating products for the user. My studies provided a solid foundation in aesthetic and creativity, skills that I would later build upon in my career.</p>
         </section>
         <section class="timeline__item card">
-          <h2><span class="timeline__date">2017-2018</span> Transition to Web Development</h2>
-          <div>Aiming to broaden my skillset, I pursued a post-graduate program in Web Development at Humber College, Canada. This period was a significant career shift for me, where I immersed myself in coding, focusing on front-end, back-end development, and web design. It strengthened my passion in coding, which led me to pursue it further.</div>
+          <h2>
+            <span class="timeline__date slanted">2017-2018</span>
+            Transition to Web Development
+          </h2>
+          <p>Aiming to broaden my skillset, I pursued a post-graduate program in Web Development at Humber College, Canada. This period was a significant career shift for me, where I immersed myself in coding, focusing on front-end, back-end development, and web design. It strengthened my passion in coding, which led me to pursue it further.</p>
         </section>
         <section class="timeline__item card">
-          <h2><span class="timeline__date">2018-2019</span> Expanding into Interactive Media</h2>
-          <div>Following my time at Humber College, I continued my education at Sheridan College, studying deeper into the field of interactive media. This phase of my education focused on exploring multimedia design, interactive technologies, and management tools. It solidified my web development skill and interactive design.</div>
+          <h2>
+            <span class="timeline__date slanted">2018-2019</span>
+            Expanding into Interactive Media
+          </h2>
+          <p>Following my time at Humber College, I continued my education at Sheridan College, studying deeper into the field of interactive media. This phase of my education focused on exploring multimedia design, interactive technologies, and management tools. It solidified my web development skill and interactive design.</p>
         </section>
         <section class="timeline__item card">
-          <h2><span class="timeline__date">2019-2024</span> Professional Experience at USER1 Subsystems Corporation</h2>
-          <div>Since 2019, I have been working as a Developer at User1Subsystems, where I apply my background in design and development to create user-friendly digital experiences. My role involved taking on projects from different agencies and fulfilling clients' requests to build websites and modify application features.</div>
+          <h2>
+            <span class="timeline__date slanted">2019-2024</span>
+            Professional Experience at USER1 Subsystems Corporation
+          </h2>
+          <p>Since 2019, I have been working as a Developer at User1Subsystems, where I apply my background in design and development to create user-friendly digital experiences. My role involved taking on projects from different agencies and fulfilling clients' requests to build websites and modify application features.</p>
         </section>
         <section class="timeline__item card">
-          <h2><span class="timeline__date">2024-2026</span> Pursuing a Bachelor in Computer Science with Part-Time at USER1 Subsystems Corporation</h2>
-          <div>After realizing that experience in web development is not enough to advance my career, I decided to deepen my knowledge at Fanshawe College through the CPA3 program. This latest step in my educational journey reflects my commitment to continuously evolving as a professional in computing and software development.</div>
-          <div>During this period, I also took on various requests for new features and was able to write applications for Shopify platform. Building these apps was how I learned TypeScript, and it gave me hands-on experience with the Shopify ecosystem, including its APIs and app framework. With that knowledge, I developed and delivered a working Shopify app from start to finish.</div>
+          <h2>
+            <span class="timeline__date slanted">2024-2026</span>
+            Pursuing Computer Science degree with Part-Time at USER1 Subsystems Corporation
+          </h2>
+          <p>After realizing that experience in web development is not enough to advance my career, I decided to deepen my knowledge at Fanshawe College through the CPA3 program. This latest step in my educational journey reflects my commitment to continuously evolving as a professional in computing and software development.</p>
+          <p>During this period, I also took on various requests for new features and was able to write applications for Shopify platform. Building these apps was how I learned TypeScript, and it gave me hands-on experience with the Shopify ecosystem, including its APIs and app framework. With that knowledge, I developed and delivered a working Shopify app from start to finish.</p>
         </section>
         <section class="timeline__item card">
-          <h2><span class="timeline__date">2026-Present</span> Continuing Professional Experience at USER1 Subsystems Corporation</h2>
-          <div>After improving my skills, I now understand a lot more about computer programming. I continue to handle clients' day-to-day requests, and from the results of my previous work, I was given greater responsibility. I am now trusted to build more Shopify apps and handle POS migration, including moving a client's 8 stores from Vend to Shopify POS. This brought all 8 stores together into one ecosystem, which made it easier to manage inventory across locations and improved work efficiency.</div>
+          <h2>
+            <span class="timeline__date slanted">2027-Present</span>
+            Continuing Professional Experience at USER1 Subsystems Corporation
+          </h2>
+          <p>After improving my skills, I now understand a lot more about computer programming. I continue to handle clients' day-to-day requests, and from the results of my previous work, I was given greater responsibility. I am now trusted to build more Shopify apps and handle POS migration, including moving a client's 8 stores from Vend to Shopify POS. This brought all 8 stores together into one ecosystem, which made it easier to manage inventory across locations and improved work efficiency.</p>
         </section>
-      </div>
+      </star-timeline>
     </div>
   </main>
 

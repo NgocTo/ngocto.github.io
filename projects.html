@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <!-- Prevents a flash of the wrong theme. Keep above the stylesheets -->
+  <script>
+    document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+  </script>
   <meta name="theme-color" content="#404564">
   <meta name="author" content="Ngoc To">
   <meta name="description" content="Web, mobile and game projects by Ngoc To, with overviews, features, and challenges and solutions.">
@@ -31,7 +36,7 @@
   
 </head>
 <body>
-  <!-- particles.js container -->
+  <!-- Drawn by app.js -->
   <div id="particles-js" aria-hidden="true"></div>
   <header>
     <nav aria-label="Main navigation">
@@ -326,7 +331,7 @@
                   <li><b>Challenges: </b>One of the biggest challenges in this project was coding the shapes themselves. Creating precise shapes with only CSS took a lot of trial and error</li>
                   <li><b>Solutions: </b>To manage this, I tackled the project piece by piece, coding each element patiently. For the shapes I couldn't quite get right with CSS alone, I used actual images as a workaround. In the end, I was able to complete everything on time.</li>
                 </ul>
-                <p>Despite the challenges, I found the process really fun. One of my favorite parts of the project is the sky animation — the sky colour changes dynamically based on the position of the sun.</p>
+                <p>Despite the challenges, I found the process really fun. One of my favourite parts of the project is the sky animation — the sky colour changes dynamically based on the position of the sun.</p>
               </div>
             </n-tab>
             <slide-show class="slideshow">

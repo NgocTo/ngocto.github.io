@@ -3,16 +3,16 @@
 /* ---- variables ---- */
 :root {
   --color-hint: #c9cde4;
-  --color-frame: #e9e9ef;
+  --color-frame: light-dark(#e9e9ef, var(--color-midnight-light));
 }
 /* ---- end variables ---- */
 
 /* ---- page ---- */
-/* Keeps focused items clear of the navigation and the tabs */
+/* Clears the sticky navigation and tabs */
 html {
   scroll-padding-top: calc(var(--nav-height) + 60px);
 }
-/* Keeps the footer at the bottom of the screen when a project is short */
+/* Sticky footer for short projects */
 body {
   box-sizing: border-box;
   display: flex;
@@ -48,18 +48,17 @@ project-select :is(a, button):focus-visible {
   outline: 3px solid var(--color-pink-dark);
   outline-offset: 3px;
 }
-/* Shows only the first project until the script is ready, so the page does not jump */
+/* Prevents a layout shift before the script loads */
 project-select:not(:defined) .project:not(.open) {
   display: none;
 }
 /* ---- end page ---- */
 
 /* ---- filter ---- */
-/* The tabs and the skills share the row above the banner */
 .filter {
   display: contents;
 }
-/* The tabs span every row so they can stay below the navigation while scrolling */
+/* Spans every row so sticky works for the whole page */
 .filter__types {
   grid-area: 1 / 1 / span 6;
   position: sticky;
@@ -89,22 +88,12 @@ project-select:not(:defined) .project:not(.open) {
   background: none;
 }
 
-/* Slanted shape behind the text */
-.filter__types .filter__tag::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  transform: skewX(-9deg);
-}
-
 .filter__types .filter__tag {
   flex: 1;
   min-height: 48px;
   font-weight: bold;
 }
 .filter__types .filter__tag::before {
-  border-radius: 8px 8px 0 0;
   background-color: var(--color-night-dark);
 }
 .filter__types .filter__tag:hover::before {
@@ -126,18 +115,17 @@ project-select:not(:defined) .project:not(.open) {
   text-underline-offset: 7px;
 }
 
-/* The project rows and the skill menu are only used on phones */
 .filter__select, .project__row {
   display: none;
 }
 /* ---- end filter ---- */
 
 /* ---- project ---- */
-/* The banner and details sit above and below the project row, which is shared by all projects */
+/* Lets the banner and details join the parent grid */
 .project {
   display: contents;
 }
-/* Closed projects take no space, but the browser's find in page can still search them */
+/* hidden="until-found" keeps its size, so it is collapsed here */
 .project > [hidden] {
   align-self: start;
   height: 0;
@@ -146,7 +134,7 @@ project-select:not(:defined) .project:not(.open) {
   overflow: hidden;
   background: none;
 }
-/* Browsers without searchable hidden content */
+/* Fallback without until-found support */
 .project > [hidden=""] {
   display: none;
 }
@@ -242,7 +230,7 @@ project-select:not(:defined) .project:not(.open) {
   background-color: var(--color-page);
 }
 .project__details button:focus-visible {
-  outline-color: var(--color-navy);
+  outline-color: var(--color-heading);
 }
 /* ---- end project ---- */
 
@@ -268,11 +256,10 @@ project-select:not(:defined) .project:not(.open) {
   padding: 0;
   border: 0;
   border-radius: var(--radius-medium);
-  color: var(--color-white);
+  color: var(--color-soft-white);
   background: none;
   opacity: 0.6;
 }
-/* Same style as the thumbnails on the Hobbies page */
 .roster__image {
   display: block;
   aspect-ratio: 4 / 3;
@@ -295,7 +282,6 @@ project-select:not(:defined) .project:not(.open) {
 .roster__item[aria-pressed="true"] .roster__image {
   border-color: var(--color-pink);
 }
-/* The picture fades more than the name, which stays readable */
 .roster__item.dim {
   opacity: 0.55;
 }
@@ -320,28 +306,21 @@ project-select:not(:defined) .project:not(.open) {
   }
 }
 
-/* Star above each project, linked by lines */
 .roster__lines {
-  position: absolute;
   inset: 0;
   width: 100%;
   height: 58px;
-  pointer-events: none;
 }
 .roster__lines line {
-  stroke: var(--color-pink);
-  stroke-width: 2;
   opacity: 0.75;
 }
 .roster__lines circle {
-  fill: var(--color-white);
+  stroke: none;
 }
 .roster__lines .match {
   fill: var(--color-pink);
 }
 .roster__lines .selected {
-  r: 7px;
-  fill: var(--color-pink);
   filter: drop-shadow(0 0 6px var(--color-pink));
 }
 .roster__lines .dim {
@@ -406,7 +385,7 @@ project-select:not(:defined) .project:not(.open) {
   }
 }
 
-/* Keeps the images in view, below the navigation and the tabs, while a long text scrolls */
+/* Sticky images, only when they fit the screen height */
 @media (width >= 801px) and (height >= 560px) {
   .project__details .slideshow {
     position: sticky;
@@ -438,8 +417,7 @@ project-select:not(:defined) .project:not(.open) {
   }
 }
 
-/* ---- phone ---- */
-/* The projects become a list in one card, with the tabs on top of it */
+/* ---- phone and small tablet ---- */
 @media (width < 801px) {
   main {
     margin-bottom: 1rem;
@@ -448,7 +426,7 @@ project-select:not(:defined) .project:not(.open) {
     --tab-color: var(--color-pink);
     --card-background: var(--color-page);
     --card-text: var(--color-text);
-    --card-divider: rgb(64 69 100 / 14%);
+    --card-divider: light-dark(rgb(64 69 100 / 14%), rgb(255 255 255 / 12%));
 
     position: relative;
     isolation: isolate;
@@ -464,7 +442,7 @@ project-select:not(:defined) .project:not(.open) {
   .roster {
     display: none;
   }
-  /* Only screen readers use the project count here */
+  /* Screen readers only */
   .roster__footer {
     position: absolute;
     width: 1px;
@@ -478,7 +456,7 @@ project-select:not(:defined) .project:not(.open) {
     position: absolute;
     inset: auto 0 100%;
     padding: 0 26px;
-    color: var(--color-white);
+    color: var(--color-on-dark);
   }
   .filter__types.stuck {
     background: none;
@@ -497,7 +475,6 @@ project-select:not(:defined) .project:not(.open) {
     background-color: var(--tab-color);
   }
 
-  /* Skill menu */
   .filter__skills {
     min-height: 64px;
     padding: 14px 21px;
@@ -515,28 +492,27 @@ project-select:not(:defined) .project:not(.open) {
 
     appearance: none;
     field-sizing: content;
-    min-height: 36px;
+    min-height: max(36px, var(--target-size));
     padding: 0 1.3rem 0 0;
     border: 0;
     border-bottom: 2px solid var(--color-pink);
     border-radius: 0;
     font: bold 1rem var(--font-text);
-    color: var(--color-navy);
+    color: var(--color-heading);
     background:
       linear-gradient(45deg, transparent 50%, var(--arrow)) right 6px center / 6px 6px no-repeat,
       linear-gradient(-45deg, transparent 50%, var(--arrow)) right 0 center / 6px 6px no-repeat;
     cursor: pointer;
   }
   .filter__select select:focus-visible {
-    outline: 2px solid var(--color-navy);
+    outline: 2px solid var(--color-heading);
     outline-offset: 6px;
     border-radius: 2px;
   }
 
-  /* Rows */
   .project {
     display: block;
-    /* Opens right below the navigation, without the space reserved for the tabs */
+    /* Cancels the space reserved for the tabs */
     scroll-margin-top: -60px;
   }
   .project.filtered .project__row {
@@ -547,7 +523,7 @@ project-select:not(:defined) .project:not(.open) {
     margin: 0;
     border-top: 1px solid var(--card-divider);
     text-align: left;
-    color: var(--project-color);
+    color: light-dark(var(--project-color), color-mix(in oklab, var(--project-color) 45%, var(--color-white)));
   }
   .project__toggle {
     position: relative;
@@ -569,7 +545,6 @@ project-select:not(:defined) .project:not(.open) {
     outline-color: currentColor;
     outline-offset: -4px;
   }
-  /* Arrow */
   .project__toggle::after {
     content: '';
     flex: none;
@@ -583,25 +558,12 @@ project-select:not(:defined) .project:not(.open) {
   }
 
   .project__star {
-    position: absolute;
     inset: 0 auto auto 0;
     z-index: 1;
     width: 66px;
     height: 100%;
-    overflow: visible;
-    pointer-events: none;
-  }
-  .project__star line {
-    stroke: var(--color-pink);
-    stroke-width: 2;
-  }
-  .project__star circle {
-    fill: var(--color-white);
-    stroke: var(--color-pink);
-    stroke-width: 1.5;
   }
 
-  /* Open project */
   .project.open .project__row {
     position: sticky;
     top: var(--nav-height);
@@ -612,11 +574,6 @@ project-select:not(:defined) .project:not(.open) {
   .project.open .project__toggle::after {
     rotate: -135deg;
     translate: 0 3px;
-  }
-  .project.open .project__star circle {
-    r: 7px;
-    fill: var(--color-pink);
-    stroke: none;
   }
   .project.open .project__star line {
     display: none;
@@ -632,7 +589,7 @@ project-select:not(:defined) .project:not(.open) {
     background: none;
   }
 
-  /* Styles the open skill menu. Other browsers show their own */
+  /* Other browsers show their own menu */
   @supports (appearance: base-select) {
     .filter__select select, .filter__select select::picker(select) {
       appearance: base-select;
@@ -661,7 +618,7 @@ project-select:not(:defined) .project:not(.open) {
     }
     .filter__select option:is(:hover, :focus-visible) {
       outline: none;
-      background-color: var(--color-pink-light);
+      background-color: var(--color-hover);
     }
     .filter__select option:checked {
       font-weight: bold;
@@ -671,7 +628,7 @@ project-select:not(:defined) .project:not(.open) {
   }
 }
 
-/* Keeps room for the first row until the script adds it */
+/* Prevents a layout shift before the script loads */
 @media (width < 801px) {
   project-select:not(:defined) .project.open {
     padding-top: 55px;
@@ -679,7 +636,6 @@ project-select:not(:defined) .project:not(.open) {
 }
 
 /* ---- small tablet ---- */
-/* There is room for all the skills, so pills replace the menu */
 @media (601px <= width < 801px) {
   .filter__select {
     display: none;
@@ -691,14 +647,14 @@ project-select:not(:defined) .project:not(.open) {
     display: block;
     min-height: 36px;
     padding: 0 clamp(8px, 3vw - 10px, 0.9rem);
-    border: 1.5px solid var(--color-navy);
+    border: 1.5px solid var(--color-heading);
     border-radius: 18px;
-    color: var(--color-navy);
+    color: var(--color-heading);
   }
   .filter__skills .filter__tag:is(:hover, [aria-pressed="true"]) {
-    color: var(--color-navy);
+    color: var(--color-heading);
     text-decoration: none;
-    background-color: var(--color-pink-light);
+    background-color: var(--color-hover);
   }
   .filter__skills .filter__tag[aria-pressed="true"] {
     border-color: var(--color-pink);

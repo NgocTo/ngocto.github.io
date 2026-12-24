@@ -3,6 +3,11 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <!-- Prevents a flash of the wrong theme. Keep above the stylesheets -->
+    <script>
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    </script>
     <title>Page not found</title>
     <link rel="stylesheet" href="/assets/styles.css" media="all">
     <style>
@@ -30,6 +35,13 @@
         font-family: Inconsolata, Courier, monospace;
         max-width: 80%;
         margin: 0 auto;
+        pointer-events: all;
+      }
+      .nav-button {
+        position: fixed;
+        top: 0;
+        right: 0.5rem;
+        z-index: 1;
         pointer-events: all;
       }
       .subtitle {

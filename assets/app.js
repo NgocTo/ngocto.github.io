@@ -1,16 +1,4 @@
-/* -----------------------------------------------
-/* How to use? : Check the GitHub README
-/* ----------------------------------------------- */
-
-/* To load a config file (particles.json) you need to host this demo (MAMP/WAMP/local)... */
-/*
-particlesJS.load('particles-js', 'particles.json', function() {
-  console.log('particles.js loaded - callback');
-});
-*/
-
-/* Otherwise just put the config content (json): */
-
+/* Settings for the moving star background, drawn by lib/particles.min.js */
 particlesJS('particles-js',
   
   {
@@ -131,3 +119,55 @@ particlesJS('particles-js',
   }
 
 );
+
+
+// ---------- Pause button ----------
+
+const PAUSED_KEY = 'background-paused';
+
+function setBackgroundPaused(button, isPaused) {
+  const { particles, fn } = pJSDom[0].pJS;
+  particles.move.enable = !isPaused;
+  cancelAnimationFrame(fn.drawAnimFrame);
+  fn.vendors.draw();
+
+  button.querySelector('span').textContent = isPaused ? 'Play background' : 'Pause background';
+  button.querySelector('path').setAttribute('d', isPaused ? 'M7 4v16l13-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z');
+}
+
+function createPauseButton() {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'nav-button';
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span>';
+
+  let isPaused = localStorage.getItem(PAUSED_KEY) === 'true';
+  setBackgroundPaused(button, isPaused);
+  button.addEventListener('click', () => {
+    isPaused = !isPaused;
+    localStorage.setItem(PAUSED_KEY, isPaused);
+    setBackgroundPaused(button, isPaused);
+  });
+  return button;
+}
+
+// The background is already still with reduced motion
+if (!reducedMotion.matches) {
+  const button = createPauseButton();
+  const buttonText = button.querySelector('span');
+  const navButtons = document.querySelector('.nav-buttons');
+  const footer = document.querySelector('.footer__container');
+  const phone = window.matchMedia('(width < 600px)');
+
+  const placeButton = () => {
+    const isInFooter = footer && phone.matches;
+    buttonText.classList.toggle('visually-hidden', !isInFooter);
+    if (isInFooter) {
+      footer.append(button);
+    } else {
+      (navButtons ?? document.body).prepend(button);
+    }
+  };
+  placeButton();
+  phone.addEventListener('change', placeButton);
+}

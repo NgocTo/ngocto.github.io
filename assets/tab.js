@@ -10,7 +10,6 @@ customElements.get('n-tab') || customElements.define('n-tab',
         link.addEventListener('keydown', event => this.handleKeys(event, i));
       });
 
-      // Opens the matching tab when the browser's find in page locates text in it
       this.tabContents.forEach((content, i) => {
         content.addEventListener('beforematch', () => this.showTab(i));
       });
