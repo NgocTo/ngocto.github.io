@@ -378,7 +378,117 @@
         </div>
         <div id="mobapp" class="project__container hide" data-target="mobapp">
           <h3>Mobile Applications</h3>
-            <p class="center">Coming Soon...</p>
+          <div class="project__item card">
+            <h4 class="project__title">OnTrack</h4>
+            <div class="pills">
+              <div class="pill">Kotlin</div>
+              <div class="pill">Android</div>
+              <div class="pill">Firebase</div>
+              <div class="pill">Material 3</div>
+            </div>
+            <slide-show class="slideshow">
+              <div class="slide active">
+                <img src="images/mobile-ontrack.png" alt="OnTrack create house, expenses and add expense screens">
+              </div>
+              <div class="slide">
+                <img src="images/mobile-ontrack-screens.png" alt="Join house, edit expense, roommates and about screens">
+              </div>
+              <div class="slide">
+                <img src="images/mobile-ontrack-stylekit.png" alt="Style kit">
+              </div>
+
+              <div class="slide__controls">
+                <a class="prev slide__control" data-move="-1" aria-label="Previous">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="images/icons.svg#icon-arrow-left"></use>
+                  </svg>
+                </a>
+                <a class="next slide__control" data-move="1" aria-label="Next">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="images/icons.svg#icon-arrow-right"></use>
+                  </svg>
+                </a>
+              </div>
+
+              <div class="slide__caption">
+                <p id="caption"></p>
+              </div>
+
+              <div class="slide__thumbnails">
+                <div class="slide__thumbnail" data-index="0">
+                  <img src="images/mobile-ontrack.png" alt="ontrack app thumbnail">
+                </div>
+                <div class="slide__thumbnail" data-index="1">
+                  <img src="images/mobile-ontrack-screens.png" alt="ontrack screens thumbnail">
+                </div>
+                <div class="slide__thumbnail" data-index="2">
+                  <img src="images/mobile-ontrack-stylekit.png" alt="ontrack style kit thumbnail">
+                </div>
+              </div>
+            </slide-show>
+
+            <div class="project__info">
+              <n-tab class="tab">
+                <div class="tab__links">
+                  <div class="tab__link active" data-trigger="overview">Overview</div>
+                  <div class="tab__link" data-trigger="feature">MVP Features</div>
+                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
+                </div>
+                <div class="tab__content active" data-target="overview">
+                  <p>OnTrack is an Android app that helps roommates keep track of the bills they share, such as rent, groceries, utilities and takeout. It was built by a team of two.</p>
+                  <p>One roommate creates a house and the others join with a 6-character code, so nobody needs an account or a password. A bill added on one phone shows up on everyone's.</p>
+                  <p>I was responsible for the design of the whole app, building the house, roommates and about screens.</p>
+                </div>
+                <div class="tab__content" data-target="feature">
+                  <ul>
+                    <li>Create a house, or join one with a house code</li>
+                    <li>Add, edit and delete shared expenses, with one or more payers</li>
+                    <li>Total spending of the house for the month</li>
+                    <li>Live updates between roommates in the same house</li>
+                    <li>Roommate list, where the owner can remove a roommate</li>
+                    <li>Share the house code from the app</li>
+                  </ul>
+                  <h5 class="tab__title">My role</h5>
+                  <ul>
+                    <li><b>UI/UX:</b> designed the whole app, including the logo, colours, icons, illustrations and all the screens</li>
+                    <li><b>Android:</b> built the create and join house, roommates and about screens, and refined the layout of the expense list and form</li>
+                    <li><b>Shared code:</b> set up the theme, common styles and header used on all screens, and refactored the view models to use StateFlow</li>
+                  </ul>
+                </div>
+                <div class="tab__content" data-target="challenge">
+                  <h5 class="tab__title">Making Expenses Easy to Add</h5>
+                  <ul>
+                    <li><b>Challenges: </b>If adding a bill takes too long, roommates get lazy and stop doing it. The form needed an amount, a description, a category, who paid and who shares it.</li>
+                    <li><b>Solutions: </b>I set defaults for everything except the amount. You are the payer, everyone shares the bill, and the category is Other. The description is optional and falls back to the category name. I also placed Paid by and Shared by side by side to keep the form short.</li>
+                  </ul>
+
+                  <h5 class="tab__title">Keeping the Expense List Easy to Scan</h5>
+                  <ul>
+                    <li><b>Challenges: </b>The amount was next to the text, so a long description or several payers would wrap into three or four lines. The amount also looked too big next to the title.</li>
+                    <li><b>Solutions: </b>I compared several row layouts with short and long content. The final one has the description and the amount on the first line, then who paid and how many people share it on their own lines.</li>
+                  </ul>
+
+                  <h5 class="tab__title">Making Digital Numbers Readable</h5>
+                  <ul>
+                    <li><b>Challenges: </b>I wanted the money to look like a calculator display, but in the first font we used, the decimal point sat below the digits. The next one fixed that, but its thin digits were hard to read and the point was squeezed between them.</li>
+                    <li><b>Solutions: </b>I compared more digital fonts in a mockup of the app, then picked a bold one and added space around the decimal point.</li>
+                  </ul>
+
+                  <h5 class="tab__title">Keeping the Header Consistent</h5>
+                  <ul>
+                    <li><b>Challenges: </b>Some screens have a back button and some don't, so the title jumped to a different place on every screen.</li>
+                    <li><b>Solutions: </b>I made one shared header with a centred title. The main screen shows the logo where the back button would be, so the title stays in the same place.</li>
+                  </ul>
+
+                  <h5 class="tab__title">Rejoining the Same House</h5>
+                  <ul>
+                    <li><b>Challenges: </b>There are no accounts, so a roommate who left and joined again was added as a new person.</li>
+                    <li><b>Solutions: </b>I used the anonymous sign-in ID as the roommate ID. When someone joins again from the same phone, the app finds their old record and makes it active instead of adding a duplicate.</li>
+                  </ul>
+                </div>
+              </n-tab>
+            </div>
+          </div>
         </div>
         <div id="unity" class="project__container hide" data-target="unity">
           <h3>Unity</h3>

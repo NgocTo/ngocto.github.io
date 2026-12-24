@@ -12,7 +12,7 @@ Ngoc To's portfolio, an Interactive Developer based in London, Ontario, Canada, 
 
 - [Home](https://ngocto.github.io/): Profile summary, skills and education
 - [About](https://ngocto.github.io/about.html): Education and career timeline
-- [Projects](https://ngocto.github.io/projects.html): Web, Unity and Java projects with overviews, features, and challenges and solutions
+- [Projects](https://ngocto.github.io/projects.html): Web, mobile, Unity and Java projects with overviews, features, and challenges and solutions
 
 ## Web projects
 
@@ -20,6 +20,10 @@ Ngoc To's portfolio, an Interactive Developer based in London, Ontario, Canada, 
 - [Helpdesk](https://nthelpdesk.azurewebsites.net/): ASP.NET Core MVC help desk app for employee and report management, with Google OAuth login and PDF report generation, deployed on Azure ([source](https://github.com/NgocTo/Helpdesk))
 - [Humber District Hospital](https://humberdistricthospital.azurewebsites.net/): Group project in ASP.NET/C# redesigning a hospital website; Ngoc built the staff and patient portal and the testimonial feature ([source](https://github.com/NgocTo/kdh))
 - [CSS Animation](https://ngocto.github.io/CSS-Animation/): Scene drawn and animated with CSS, with a JavaScript sky colour transition ([source](https://github.com/NgocTo/CSS-Animation))
+
+## Mobile projects
+
+- [OnTrack](https://ngocto.github.io/projects.html#mobapp): Two-person project, an Android app for roommates to track shared bills, built with Kotlin and Firebase; Ngoc designed the whole app and built the house, roommates and about screens
 
 ## Unity games
 
