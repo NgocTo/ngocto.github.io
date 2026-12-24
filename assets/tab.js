@@ -2,30 +2,49 @@ customElements.get('n-tab') || customElements.define('n-tab',
   class Tab extends HTMLElement {
     constructor () {
       super();
-      this.tabId = '';
+      this.tabLinks = [...this.querySelectorAll('.tab__link')];
+      this.tabContents = [...this.querySelectorAll('.tab__content')];
 
-      this.tabLinks = this.querySelectorAll('.tab__link');
-      this.tabContents = this.querySelectorAll('.tab__content');
+      this.tabLinks.forEach((link, i) => {
+        link.addEventListener('click', () => this.showTab(i));
+        link.addEventListener('keydown', event => this.handleKeys(event, i));
+      });
 
-      if (this.tabLinks.length > 0) {
-        this.tabLinks.forEach(trigger => {
-          trigger.addEventListener('click', () => {
-            this.tabContents.forEach(tab => {
-              tab.classList.remove('active');
-            });
+      // Opens the matching tab when the browser's find in page locates text in it
+      this.tabContents.forEach((content, i) => {
+        content.addEventListener('beforematch', () => this.showTab(i));
+      });
 
-            this.tabLinks.forEach(link => {
-              link.classList.remove('active');
-            })
+      this.showTab(0);
+    }
 
-            this.tabId = trigger.dataset.trigger;
+    showTab (index) {
+      this.tabLinks.forEach((link, i) => {
+        link.setAttribute('aria-selected', i === index);
+      });
+      this.tabContents.forEach((content, i) => {
+        content.hidden = i === index ? false : 'until-found';
+      });
 
-            let tabContent = this.querySelector(`.tab__content[data-target=${this.tabId}]`);
-            tabContent.classList.add('active');
-            trigger.classList.add('active');
-          });
-        });
-      }
-    };
+      const selected = this.tabLinks[index];
+      const list = selected.parentElement;
+      const sideSpace = (list.clientWidth - selected.offsetWidth) / 2;
+      list.scrollLeft = selected.offsetLeft - sideSpace;
+    }
+
+    handleKeys (event, index) {
+      const last = this.tabLinks.length - 1;
+      const next = {
+        ArrowLeft: index === 0 ? last : index - 1,
+        ArrowRight: index === last ? 0 : index + 1,
+        Home: 0,
+        End: last
+      }[event.key];
+      if (next === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
+
+      event.preventDefault();
+      this.showTab(next);
+      this.tabLinks[next].focus({ preventScroll: true });
+    }
   }
 )

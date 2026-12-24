@@ -9,38 +9,6 @@ if (introText != undefined) {
 // Skill progress
 setProgress();
 
-// Category toggle
-const categoryTriggers = document.querySelectorAll('.list-circle__item')
-const categories = document.querySelectorAll('.project__container');
-
-function showCategory(target) {
-  categories.forEach((category) => {
-    if (category.dataset.target === target) {
-      category.classList.remove('hide');
-    } else {
-      category.classList.add('hide');
-    }
-  });
-}
-
-categoryTriggers.forEach((trigger) => {
-  trigger.addEventListener('click', () => {
-    let target = trigger.dataset.trigger;
-    showCategory(target);
-  })
-});
-
-function handleHashChange() {
-  let hash = window.location.hash.substring(1);
-  if (hash) {
-    showCategory(hash);
-  }
-}
-
-handleHashChange();
-
-window.addEventListener('hashchange', handleHashChange);
-
 // Scroll animation
 let progressBar = document.querySelector('.timeline__progress');
 let progressPoint = document.querySelector('.timeline__point');

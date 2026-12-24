@@ -1,0 +1,722 @@
+/* Projects page */
+
+/* ---- variables ---- */
+:root {
+  --color-night: #2b2f4c;
+  --color-night-dark: #232642;
+  --color-night-light: #343a63;
+  --color-hint: #c9cde4;
+  --color-frame: #e9e9ef;
+}
+/* ---- end variables ---- */
+
+/* ---- page ---- */
+/* Keeps focused items clear of the navigation and the tabs */
+html {
+  scroll-padding-top: calc(var(--nav-height) + 60px);
+}
+/* Keeps the footer at the bottom of the screen when a project is short */
+body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100%;
+}
+footer {
+  margin-top: auto;
+}
+main {
+  width: min(1240px, 92%);
+  margin: 1.5rem auto 3rem;
+  background: none;
+}
+main:before {
+  display: none;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+project-select, project-select * {
+  box-sizing: border-box;
+}
+project-select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 48px;
+  color: var(--color-white);
+}
+project-select button {
+  font: inherit;
+  cursor: pointer;
+}
+project-select :is(a, button):focus-visible {
+  outline: 3px solid var(--color-pink-dark);
+  outline-offset: 3px;
+}
+/* Shows only the first project until the script is ready, so the page does not jump */
+project-select:not(:defined) .project:not(.open) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+/* ---- end page ---- */
+
+/* ---- filter ---- */
+/* The tabs and the skills share the row above the banner */
+.filter {
+  display: contents;
+}
+/* The tabs span every row so they can stay below the navigation while scrolling */
+.filter__types {
+  grid-area: 1 / 1 / span 6;
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 20;
+  align-self: start;
+  display: flex;
+  gap: 5px;
+  padding: 0 24px;
+}
+.filter__types.stuck {
+  background-color: var(--color-night-dark);
+  box-shadow: var(--shadow-bar);
+}
+.filter__skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.filter__tag {
+  position: relative;
+  z-index: 0;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+}
+
+/* Slanted shape behind the text */
+.filter__types .filter__tag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(-9deg);
+}
+
+.filter__types .filter__tag {
+  flex: 1;
+  min-height: 48px;
+  font-weight: bold;
+}
+.filter__types .filter__tag::before {
+  border-radius: 8px 8px 0 0;
+  background-color: var(--color-night-dark);
+}
+.filter__types .filter__tag:hover::before {
+  background-color: var(--color-night-light);
+}
+.filter__types .filter__tag[aria-pressed="true"]::before {
+  background-color: var(--current-color);
+}
+
+.filter__skills .filter__tag {
+  min-width: 24px;
+  min-height: 32px;
+  color: var(--color-hint);
+}
+.filter__skills .filter__tag:is(:hover, [aria-pressed="true"]) {
+  color: var(--color-pink);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+
+/* The project rows and the skill menu are only used on phones */
+.filter__select, .project__row {
+  display: none;
+}
+/* ---- end filter ---- */
+
+/* ---- project ---- */
+/* The banner and details sit above and below the project row, which is shared by all projects */
+.project {
+  display: contents;
+}
+/* Closed projects take no space, but the browser's find in page can still search them */
+.project > [hidden] {
+  align-self: start;
+  height: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+}
+/* Browsers without searchable hidden content */
+.project > [hidden=""] {
+  display: none;
+}
+
+.project__banner {
+  grid-area: 2 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 24px 24px 0 0;
+  overflow: hidden;
+  background-color: var(--project-color);
+}
+.project__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.2rem;
+}
+.project__type {
+  align-self: flex-start;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-medium);
+  font-weight: bold;
+  color: var(--project-color);
+  background-color: var(--color-white);
+}
+.project__title {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(2rem, 3.7vw, 3.2rem);
+  line-height: 1.05;
+  color: var(--color-white);
+}
+.project__intro {
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+.project__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.project__tools li {
+  padding: 0 0.8rem;
+  border: 1.5px solid rgb(255 255 255 / 65%);
+  border-radius: var(--radius-medium);
+}
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.6rem;
+  text-align: center;
+}
+.project__links a, .project__links a:visited {
+  flex: 1 0 0;
+  min-width: max-content;
+  padding: 0.5rem;
+  border: 2px solid currentColor;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 2px;
+  color: var(--color-black);
+  background-color: var(--color-pink);
+}
+.project__links a:hover {
+  background-color: var(--color-white);
+}
+.project__image {
+  position: relative;
+  order: -1;
+  height: 230px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86%);
+  background-color: var(--color-white);
+}
+.project__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project__details {
+  grid-area: 6 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  padding: 1rem clamp(1.1rem, 4vw, 2.4rem) 2rem;
+  border-radius: 0 0 24px 24px;
+  color: var(--color-text);
+  background-color: var(--color-page);
+}
+.project__details button:focus-visible {
+  outline-color: var(--color-navy);
+}
+/* ---- end project ---- */
+
+/* ---- project row ---- */
+.roster {
+  grid-area: 4 / 1;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-blue-gray) transparent;
+  background-color: var(--color-night-dark);
+}
+.roster__track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-small);
+  min-width: 1078px;
+  padding: 58px 26px 12px;
+}
+.roster__item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-medium);
+  color: var(--color-white);
+  background: none;
+  opacity: 0.6;
+}
+/* Same style as the thumbnails on the Hobbies page */
+.roster__item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 3px solid transparent;
+  border-radius: var(--radius-medium);
+  object-fit: cover;
+}
+.roster__name {
+  display: block;
+  min-height: 2.4em;
+  margin-top: 4px;
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+.roster__item:is(:hover, :focus-visible, .match, [aria-pressed="true"]) {
+  opacity: 1;
+}
+.roster__item[aria-pressed="true"] {
+  color: var(--color-pink);
+}
+.roster__item[aria-pressed="true"] img {
+  border-color: var(--color-pink);
+}
+/* The picture fades more than the name, which stays readable */
+.roster__item.dim {
+  opacity: 0.55;
+}
+.roster__item.dim img {
+  opacity: 0.45;
+}
+.roster__item.dim:is(:hover, :focus-visible), .roster__item.dim:is(:hover, :focus-visible) img {
+  opacity: 1;
+}
+.roster .roster__item:focus-visible {
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roster {
+    scroll-behavior: smooth;
+  }
+  .roster__item, .roster__item img {
+    transition: opacity var(--speed-normal);
+  }
+}
+
+/* Star above each project, linked by lines */
+.roster__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 58px;
+  pointer-events: none;
+}
+.roster__lines line {
+  stroke: var(--color-pink);
+  stroke-width: 2;
+  opacity: 0.75;
+}
+.roster__lines circle {
+  fill: var(--color-white);
+}
+.roster__lines .match {
+  fill: var(--color-pink);
+}
+.roster__lines .selected {
+  r: 7px;
+  fill: var(--color-pink);
+  filter: drop-shadow(0 0 6px var(--color-pink));
+}
+.roster__lines .dim {
+  opacity: 0.25;
+}
+
+.roster__footer {
+  grid-area: 5 / 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 26px 12px;
+  font-size: 0.92rem;
+  color: var(--color-hint);
+  background-color: var(--color-night-dark);
+}
+.roster__keys {
+  display: none;
+}
+/* ---- end project row ---- */
+
+/* ---- laptop ---- */
+@media (width >= 801px) {
+  .filter__types .filter__tag {
+    flex: none;
+    width: 72px;
+  }
+  .filter__skills {
+    grid-area: 1 / 1;
+    z-index: 21;
+    place-self: end;
+    gap: 0 0.8rem;
+    max-width: calc(100% - 345px);
+    padding: 0 24px 4px 0;
+  }
+  .project__links {
+    margin-top: auto;
+  }
+  .project__links a {
+    padding-inline: 0.4rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+  .project__banner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    min-height: 440px;
+  }
+  .project__info {
+    padding: 2.2rem 0 2.2rem 2.4rem;
+  }
+  .project__image {
+    order: initial;
+    height: auto;
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .project__details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .roster__keys {
+    display: inline;
+  }
+}
+
+/* Keeps the images in view, below the navigation and the tabs, while a long text scrolls */
+@media (width >= 801px) and (height >= 560px) {
+  .project__details .slideshow {
+    position: sticky;
+    top: calc(var(--nav-height) + 48px + 1rem);
+  }
+}
+
+/* ---- desktop ---- */
+@media (width >= 1100px) {
+  .project__links a {
+    flex: none;
+    width: 164px;
+    font-size: 1rem;
+    letter-spacing: 2px;
+  }
+  .filter__types {
+    padding: 0 30px;
+  }
+  .filter__types .filter__tag {
+    width: 104px;
+  }
+  .filter__skills {
+    gap: 0 1.2rem;
+    max-width: calc(100% - 500px);
+    padding-right: 30px;
+  }
+  .project__info {
+    padding-top: 5rem;
+  }
+}
+
+/* ---- phone ---- */
+/* The projects become a list in one card, with the tabs on top of it */
+@media (width < 801px) {
+  main {
+    margin-bottom: 1rem;
+  }
+  project-select {
+    --tab-color: var(--color-pink);
+    --card-background: var(--color-page);
+    --card-text: var(--color-text);
+    --card-divider: rgb(64 69 100 / 14%);
+
+    position: relative;
+    isolation: isolate;
+    display: block;
+    margin-top: 48px;
+    border-radius: var(--radius-large);
+    color: var(--card-text);
+    background-color: var(--card-background);
+  }
+  project-select.open {
+    --tab-color: var(--current-color);
+  }
+  .roster {
+    display: none;
+  }
+  /* Only screen readers use the project count here */
+  .roster__footer {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .filter__types {
+    position: absolute;
+    inset: auto 0 100%;
+    padding: 0 26px;
+    color: var(--color-white);
+  }
+  .filter__types.stuck {
+    background: none;
+    box-shadow: none;
+  }
+  .filter__types .filter__tag::before {
+    border-radius: 4px 4px 0 0;
+  }
+  .filter__types .filter__tag[aria-pressed="true"] {
+    color: var(--color-navy-dark);
+  }
+  .open .filter__types .filter__tag[aria-pressed="true"] {
+    color: var(--color-white);
+  }
+  .filter__types .filter__tag[aria-pressed="true"]::before {
+    background-color: var(--tab-color);
+  }
+
+  /* Skill menu */
+  .filter__skills {
+    min-height: 64px;
+    padding: 14px 21px;
+  }
+  .filter__skills .filter__tag {
+    display: none;
+  }
+  .filter__select {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .filter__select select {
+    --arrow: var(--color-pink) 50%;
+
+    appearance: none;
+    field-sizing: content;
+    min-height: 36px;
+    padding: 0 1.3rem 0 0;
+    border: 0;
+    border-bottom: 2px solid var(--color-pink);
+    border-radius: 0;
+    font: bold 1rem var(--font-text);
+    color: var(--color-navy);
+    background:
+      linear-gradient(45deg, transparent 50%, var(--arrow)) right 6px center / 6px 6px no-repeat,
+      linear-gradient(-45deg, transparent 50%, var(--arrow)) right 0 center / 6px 6px no-repeat;
+    cursor: pointer;
+  }
+  .filter__select select:focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 6px;
+    border-radius: 2px;
+  }
+
+  /* Rows */
+  .project {
+    display: block;
+    /* Opens right below the navigation, without the space reserved for the tabs */
+    scroll-margin-top: -60px;
+  }
+  .project.filtered .project__row {
+    display: none;
+  }
+  .project__row {
+    display: block;
+    margin: 0;
+    border-top: 1px solid var(--card-divider);
+    text-align: left;
+    color: var(--project-color);
+  }
+  .project__toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    padding: 4px 22px 4px 66px;
+    border: 0;
+    text-align: left;
+    color: inherit;
+    background: none;
+  }
+  project-select .project__toggle {
+    font: bold clamp(0.95rem, 4.7vw, 1.15rem) / 1.2 var(--font-title);
+  }
+  project-select .project__toggle:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -4px;
+  }
+  /* Arrow */
+  .project__toggle::after {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    translate: 0 -2px;
+  }
+
+  .project__star {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 1;
+    width: 66px;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .project__star line {
+    stroke: var(--color-pink);
+    stroke-width: 2;
+  }
+  .project__star circle {
+    fill: var(--color-white);
+    stroke: var(--color-pink);
+    stroke-width: 1.5;
+  }
+
+  /* Open project */
+  .project.open .project__row {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 5;
+    color: var(--color-white);
+    background-color: var(--project-color);
+  }
+  .project.open .project__toggle::after {
+    rotate: -135deg;
+    translate: 0 3px;
+  }
+  .project.open .project__star circle {
+    r: 7px;
+    fill: var(--color-pink);
+    stroke: none;
+  }
+  .project.open .project__star line {
+    display: none;
+  }
+  .project__banner {
+    border-radius: 0;
+    color: var(--color-white);
+  }
+  .project__type, .project__title {
+    display: none;
+  }
+  .project__details {
+    background: none;
+  }
+
+  /* Styles the open skill menu. Other browsers show their own */
+  @supports (appearance: base-select) {
+    .filter__select select, .filter__select select::picker(select) {
+      appearance: base-select;
+    }
+    .filter__select select {
+      align-items: center;
+    }
+    .filter__select select::picker-icon, .filter__select option::checkmark {
+      display: none;
+    }
+    .filter__select select::picker(select) {
+      min-width: 180px;
+      margin-top: 6px;
+      padding: 6px;
+      border: 2px solid var(--color-pink);
+      border-bottom-width: 5px;
+      border-radius: var(--radius-medium);
+      background-color: var(--card-background);
+    }
+    .filter__select option {
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-weight: normal;
+      color: var(--card-text);
+    }
+    .filter__select option:is(:hover, :focus-visible) {
+      outline: none;
+      background-color: var(--color-pink-light);
+    }
+    .filter__select option:checked {
+      font-weight: bold;
+      color: var(--color-navy-dark);
+      background-color: var(--color-pink);
+    }
+  }
+}
+
+/* Keeps room for the first row until the script adds it */
+@media (width < 801px) {
+  project-select:not(:defined) .project.open {
+    padding-top: 55px;
+  }
+}
+
+/* ---- small tablet ---- */
+/* There is room for all the skills, so pills replace the menu */
+@media (601px <= width < 801px) {
+  .filter__select {
+    display: none;
+  }
+  .filter__skills {
+    gap: 6px;
+  }
+  .filter__skills .filter__tag {
+    display: block;
+    min-height: 36px;
+    padding: 0 clamp(8px, 3vw - 10px, 0.9rem);
+    border: 1.5px solid var(--color-navy);
+    border-radius: 18px;
+    color: var(--color-navy);
+  }
+  .filter__skills .filter__tag:is(:hover, [aria-pressed="true"]) {
+    border-color: var(--color-pink);
+    color: var(--color-navy-dark);
+    text-decoration: none;
+    background-color: var(--color-pink-light);
+  }
+  .filter__skills .filter__tag[aria-pressed="true"] {
+    background-color: var(--color-pink);
+  }
+}

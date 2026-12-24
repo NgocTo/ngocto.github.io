@@ -5,721 +5,674 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#404564">
   <meta name="author" content="Ngoc To">
-  <meta name="description" content="Software developer building Shopify apps, workflow integrations and front ends, with a focus on user experience.">    
+  <meta name="description" content="Web, mobile and game projects by Ngoc To, with overviews, features, and challenges and solutions.">
   <meta name="keywords" content="Shopify,HTML,CSS,JavaScript,TypeScript,React,GraphQL,C#,ASP.NET,SQL,NoSQL">
   <meta name="copyright" content="2019">
 
-  <title>Ngoc To</title>
+  <title>Projects | Ngoc To</title>
   
   <link rel="icon" href="images/favicon.ico">
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
   <!-- CSS -->
   <link rel="stylesheet" href="assets/styles.css" media="all">
+  <link rel="stylesheet" href="assets/projects.css" media="all">
   <link rel="stylesheet" href="assets/slideshow.css" media="all">
   <link rel="stylesheet" href="assets/tab.css" media="all">
+  <!-- JS -->
+  <script defer src="assets/lib/particles.min.js"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="assets/footer.js"></script>
+  <script defer src="assets/projects.js"></script>
+  <script defer src="assets/slideshow.js"></script>
+  <script defer src="assets/tab.js"></script>
   
 </head>
 <body>
   <!-- particles.js container -->
   <div id="particles-js"></div>
   <header>
-    <h1 class="d-none">Ngoc To</h1>
-    <nav>
-      <h2 class="d-none">Main Navigation</h2>
+    <nav aria-label="Main navigation">
       <ul class="hover-effect">
         <li><a href="./">Home</a></li>
-        <li><a href="./projects.html">Projects</a></li>
+        <li><a href="./projects.html" aria-current="page">Projects</a></li>
         <li><a href="./hobbies.html">Hobbies</a></li>
         <li><a href="./about">About</a></li>
       </ul>
     </nav>
   </header>
   <main>
-    <div class="wrap wrap__project-page">
-      <section id="projects">
-        <h2 class="d-none">My Projects</h2>
-        <div id="web" class="project__container" data-target="webapp">
-          <h3>Web Application</h3>
-          <div class="project__item card">
-            <h4 class="project__title">Navi</h4>
-            <div class="pills">
-              <div class="pill">React</div>
-              <div class="pill">Leaflet</div>
-              <div class="pill">QGIS</div>
-              <div class="pill">ASP.NET</div>
-              <div class="pill">PostGIS</div>
+    <section id="projects">
+      <h1 class="visually-hidden">My Projects</h1>
+      <project-select data-types="Web, App, Game" data-skills="React, TypeScript, JavaScript, C#, ASP.NET, Kotlin, UI/UX">
+        <search class="filter">
+          <div class="filter__types" role="group" aria-label="Project type"></div>
+          <div class="filter__skills" role="group" aria-label="Skill"></div>
+        </search>
+
+        <article class="project open" id="navi" data-type="Web" data-skills="React, JavaScript, C#, ASP.NET, UI/UX" data-hash="webapp" style="--project-color: #0b7a6c">
+          <div class="project__banner">
+            <div class="project__info">
+              <span class="project__type">Web</span>
+              <h2 class="project__title">Navi</h2>
+              <p class="project__intro">Skip the detour. Get there faster.<br>Indoor and outdoor directions for Fanshawe campus</p>
+              <ul class="project__tools">
+                <li>React</li>
+                <li>Leaflet</li>
+                <li>QGIS</li>
+                <li>ASP.NET</li>
+                <li>PostGIS</li>
+              </ul>
+              <div class="project__links">
+                <a href="https://test.navi4d.world/" target="_blank">See project</a>
+              </div>
             </div>
+            <div class="project__image">
+              <img src="images/projects/web-navi-1600.webp" srcset="images/projects/web-navi-800.webp 800w, images/projects/web-navi-1600.webp 1600w" sizes="(width >= 801px) min(765px, 57vw), 92vw" width="1600" height="1050" alt="Navi project Desktop and Mobile view" fetchpriority="high">
+            </div>
+          </div>
+          <div class="project__details">
+            <n-tab class="tab">
+              <div class="tab__links" role="tablist" aria-label="Navi details">
+                <button type="button" class="tab__link" role="tab" id="navi-overview" aria-selected="true">Overview</button>
+                <button type="button" class="tab__link" role="tab" id="navi-feature" aria-selected="false"><span class="tab__extra">MVP </span>Features</button>
+                <button type="button" class="tab__link" role="tab" id="navi-challenge" aria-selected="false">Challenges<span class="tab__extra"> &amp; Solutions</span></button>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="navi-overview" tabindex="0">
+                <p>Navi is a wayfinding web app for Fanshawe College's London campus, built by team 4D of four members. It helps students get to their next class on time, and it can keep them indoors when the weather is bad.</p>
+                <p>Regular map apps only know the streets around campus. From Building G to Building M, Google Maps suggested a 400 m walk outside. Navi goes through the buildings in 177 m, about 3 minutes.</p>
+                <p>I was responsible for the map data and the UI/UX across the app.</p>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="navi-feature" tabindex="0" hidden="until-found">
+                <ul>
+                  <li>Interactive campus map with colour-coded buildings, on mobile and desktop</li>
+                  <li>Shortest route between buildings and landmarks, with distance and walking time</li>
+                  <li>Indoor preferred option</li>
+                  <li>Current location tracking and routing</li>
+                  <li>Landmark filters and place details</li>
+                  <li>Recent trips</li>
+                  <li>Admin page to activate or deactivate doorways</li>
+                </ul>
+                <h3 class="tab__title">My role</h3>
+                <ul>
+                  <li><b>Data:</b> researched QGIS, converted the campus Illustrator map to GeoJSON, and proposed QGIS with PostgreSQL to get real-world locations into the database</li>
+                  <li><b>UI/UX:</b> designed the interface for all user stories, from the logo to the mobile and desktop layouts</li>
+                  <li><b>Front end:</b> built the base map and shared components for the team, such as the blueprint background, legend, chips, icons and toast messages, and refactored existing code</li>
+                </ul>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="navi-challenge" tabindex="0" hidden="until-found">
+                <h3 class="tab__title">Turning a Drawing into Map Data</h3>
+                <ul>
+                  <li><b>Challenges: </b>We first asked the school for the interior plans, but there were too many of them and the structures were too complex to use. The public campus map was simpler, but it was full of extra elements, and its shapes had no real-world coordinates.</li>
+                  <li><b>Solutions: </b>I switched to the public map and tried various ways to clean it up until I had only the layers we needed. I also proposed using QGIS with PostgreSQL, which is how we got real-world locations into the project. I then cleaned up the room blocks and landmarks our team had mapped so they lined up with the map. The result covers 19 buildings, 88 room blocks and 43 landmarks. The app draws the map from this data, and the same data was used to seed the PostGIS database.</li>
+                </ul>
+
+                <h3 class="tab__title">Making the Route Easy to Read</h3>
+                <ul>
+                  <li><b>Challenges: </b>We first planned to use different colours for the indoor and outdoor parts of a route. On a map that is already colour-coded, that would be hard to read, especially for colour-blind users or on a phone in sunlight.</li>
+                  <li><b>Solutions: </b>I used line styles instead of colours: solid for outdoor, dashed for indoor, and dotted for the walk to the nearest point. I also softened the building colours and faded the base map, so the route stands out.</li>
+                </ul>
+
+                <h3 class="tab__title">Fitting Everything on a Small Screen</h3>
+                <ul>
+                  <li><b>Challenges: </b>The route form, recent trips, route details and place details all needed space, but on a phone they would cover the map.</li>
+                  <li><b>Solutions: </b>I compared several mockups for each part before building them. The form collapses into a small bar when it's not in use, and details open in a pull-up drawer that can be pulled down to a short preview. I replaced the drawer's close button with a Go button, because tapping the map already closes it. Recent trips are a short list inside the form, so one tap repeats the whole trip.</li>
+                </ul>
+
+                <h3 class="tab__title">Deciding What to Show First</h3>
+                <ul>
+                  <li><b>Challenges: </b>Routes and places started with the same layout, with the building name as the title. It worked for a building, but not for a route.</li>
+                  <li><b>Solutions: </b>I separated them by what the user wants to know. A route starts with the walking time and distance, while a place starts with its name and location.</li>
+                </ul>
+
+                <h3 class="tab__title">Making Landmarks Visible but Not Distracting</h3>
+                <ul>
+                  <li><b>Challenges: </b>The outlined icons I liked best looked too weak on the map, and their colours washed out in dark mode. With 43 landmarks, the map also got crowded.</li>
+                  <li><b>Solutions: </b>I kept the outlined style, but thickened the lines and gave each type its own background colour, which turns solid when selected. When the map is zoomed out, the icons become small coloured dots.</li>
+                </ul>
+
+                <h3 class="tab__title">One Design for Many Features</h3>
+                <ul>
+                  <li><b>Challenges: </b>Four people were building features at the same time, and every screen had to work on both a phone and a desktop.</li>
+                  <li><b>Solutions: </b>I set up reusable components that everyone could build with. For example, my teammates used my blueprint background and logo title for the landing, login and 404 pages, and my chips and icons for the landmark filters.</li>
+                </ul>
+              </div>
+            </n-tab>
             <slide-show class="slideshow">
               <div class="slide active">
-                <img src="images/web-navi.png" alt="Navi project Desktop and Mobile view">
+                <img src="images/projects/web-navi-mobile-1600.webp" srcset="images/projects/web-navi-mobile-800.webp 800w, images/projects/web-navi-mobile-1600.webp 1600w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="1600" height="1050" alt="Route form, indoor route, landmark details and dark mode" loading="lazy">
               </div>
               <div class="slide">
-                <img src="images/web-navi-mobile.png" alt="Route form, indoor route, landmark details and dark mode">
+                <img src="images/projects/web-navi-data-1600.webp" srcset="images/projects/web-navi-data-800.webp 800w, images/projects/web-navi-data-1600.webp 1600w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="1600" height="1050" alt="Campus map data, from Illustrator file to GeoJSON to app" loading="lazy">
               </div>
               <div class="slide">
-                <img src="images/web-navi-data.png" alt="Campus map data, from Illustrator file to GeoJSON to app">
+                <img src="images/projects/web-navi-stylekit-1600.webp" srcset="images/projects/web-navi-stylekit-800.webp 800w, images/projects/web-navi-stylekit-1600.webp 1600w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="1600" height="1050" alt="Style kit" loading="lazy">
               </div>
-              <div class="slide">
-                <img src="images/web-navi-stylekit.png" alt="Style kit">
-              </div>
-
-              <div class="slide__controls">
-                <a class="prev slide__control" data-move="-1" aria-label="Previous">
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="images/icons.svg#icon-arrow-left"></use>
-                  </svg>
-                </a>
-                <a class="next slide__control" data-move="1" aria-label="Next">
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="images/icons.svg#icon-arrow-right"></use>
-                  </svg>
-                </a>
-              </div>
-
-              <div class="slide__caption">
-                <p id="caption"></p>
-              </div>
-
               <div class="slide__thumbnails">
-                <div class="slide__thumbnail" data-index="0">
-                  <img src="images/web-navi.png" alt="navi app thumbnail">
-                </div>
-                <div class="slide__thumbnail" data-index="1">
-                  <img src="images/web-navi-mobile.png" alt="navi mobile screens thumbnail">
-                </div>
-                <div class="slide__thumbnail" data-index="2">
-                  <img src="images/web-navi-data.png" alt="navi map data thumbnail">
-                </div>
-                <div class="slide__thumbnail" data-index="3">
-                  <img src="images/web-navi-stylekit.png" alt="navi style kit thumbnail">
-                </div>
+                <button type="button" class="slide__thumbnail" aria-label="Show Route form, indoor route, landmark details and dark mode" aria-pressed="true">
+                  <img src="images/projects/web-navi-mobile-240.webp" width="92" height="62" alt="" loading="lazy">
+                </button>
+                <button type="button" class="slide__thumbnail" aria-label="Show Campus map data, from Illustrator file to GeoJSON to app" aria-pressed="false">
+                  <img src="images/projects/web-navi-data-240.webp" width="92" height="62" alt="" loading="lazy">
+                </button>
+                <button type="button" class="slide__thumbnail" aria-label="Show Style kit" aria-pressed="false">
+                  <img src="images/projects/web-navi-stylekit-240.webp" width="92" height="62" alt="" loading="lazy">
+                </button>
               </div>
             </slide-show>
+          </div>
+        </article>
 
+        <article class="project" id="helpdesk" data-type="Web" data-skills="JavaScript, C#, ASP.NET" style="--project-color: #3b3780" hidden>
+          <div class="project__banner">
             <div class="project__info">
-              <n-tab class="tab">
-                <div class="tab__links">
-                  <div class="tab__link active" data-trigger="overview">Overview</div>
-                  <div class="tab__link" data-trigger="feature">MVP Features</div>
-                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
-                </div>
-                <div class="tab__content active" data-target="overview">
-                  <p>Navi is a wayfinding web app for Fanshawe College's London campus, built by team 4D of four members. It helps students get to their next class on time, and it can keep them indoors when the weather is bad.</p>
-                  <p>Regular map apps only know the streets around campus. From Building G to Building M, Google Maps suggested a 400 m walk outside. Navi goes through the buildings in 177 m, about 3 minutes.</p>
-                  <p>I was responsible for the map data and the UI/UX across the app.</p>
-                </div>
-                <div class="tab__content" data-target="feature">
-                  <ul>
-                    <li>Interactive campus map with colour-coded buildings, on mobile and desktop</li>
-                    <li>Shortest route between buildings and landmarks, with distance and walking time</li>
-                    <li>Indoor preferred option</li>
-                    <li>Current location tracking and routing</li>
-                    <li>Landmark filters and place details</li>
-                    <li>Recent trips</li>
-                    <li>Admin page to activate or deactivate doorways</li>
-                  </ul>
-                  <h5 class="tab__title">My role</h5>
-                  <ul>
-                    <li><b>Data:</b> researched QGIS, converted the campus Illustrator map to GeoJSON, and proposed QGIS with PostgreSQL to get real-world locations into the database</li>
-                    <li><b>UI/UX:</b> designed the interface for all user stories, from the logo to the mobile and desktop layouts</li>
-                    <li><b>Front end:</b> built the base map and shared components for the team, such as the blueprint background, legend, chips, icons and toast messages, and refactored existing code</li>
-                  </ul>
-                </div>
-                <div class="tab__content" data-target="challenge">
-                  <h5 class="tab__title">Turning a Drawing into Map Data</h5>
-                  <ul>
-                    <li><b>Challenges: </b>We first asked the school for the interior plans, but there were too many of them and the structures were too complex to use. The public campus map was simpler, but it was full of extra elements, and its shapes had no real-world coordinates.</li>
-                    <li><b>Solutions: </b>I switched to the public map and tried various ways to clean it up until I had only the layers we needed. I also proposed using QGIS with PostgreSQL, which is how we got real-world locations into the project. I then cleaned up the room blocks and landmarks our team had mapped so they lined up with the map. The result covers 19 buildings, 88 room blocks and 43 landmarks. The app draws the map from this data, and the same data was used to seed the PostGIS database.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Making the Route Easy to Read</h5>
-                  <ul>
-                    <li><b>Challenges: </b>We first planned to use different colours for the indoor and outdoor parts of a route. On a map that is already colour-coded, that would be hard to read, especially for colour-blind users or on a phone in sunlight.</li>
-                    <li><b>Solutions: </b>I used line styles instead of colours: solid for outdoor, dashed for indoor, and dotted for the walk to the nearest point. I also softened the building colours and faded the base map, so the route stands out.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Fitting Everything on a Small Screen</h5>
-                  <ul>
-                    <li><b>Challenges: </b>The route form, recent trips, route details and place details all needed space, but on a phone they would cover the map.</li>
-                    <li><b>Solutions: </b>I compared several mockups for each part before building them. The form collapses into a small bar when it's not in use, and details open in a pull-up drawer that can be pulled down to a short preview. I replaced the drawer's close button with a Go button, because tapping the map already closes it. Recent trips are a short list inside the form, so one tap repeats the whole trip.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Deciding What to Show First</h5>
-                  <ul>
-                    <li><b>Challenges: </b>Routes and places started with the same layout, with the building name as the title. It worked for a building, but not for a route.</li>
-                    <li><b>Solutions: </b>I separated them by what the user wants to know. A route starts with the walking time and distance, while a place starts with its name and location.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Making Landmarks Visible but Not Distracting</h5>
-                  <ul>
-                    <li><b>Challenges: </b>The outlined icons I liked best looked too weak on the map, and their colours washed out in dark mode. With 43 landmarks, the map also got crowded.</li>
-                    <li><b>Solutions: </b>I kept the outlined style, but thickened the lines and gave each type its own background colour, which turns solid when selected. When the map is zoomed out, the icons become small coloured dots.</li>
-                  </ul>
-
-                  <h5 class="tab__title">One Design for Many Features</h5>
-                  <ul>
-                    <li><b>Challenges: </b>Four people were building features at the same time, and every screen had to work on both a phone and a desktop.</li>
-                    <li><b>Solutions: </b>I set up reusable components that everyone could build with. For example, my teammates used my blueprint background and logo title for the landing, login and 404 pages, and my chips and icons for the landmark filters.</li>
-                  </ul>
-                </div>
-              </n-tab>
+              <span class="project__type">Web</span>
+              <h2 class="project__title">Helpdesk</h2>
+              <p class="project__intro">Employee and report management with Google login</p>
+              <ul class="project__tools">
+                <li>ASP.NET</li>
+                <li>C#</li>
+              </ul>
+              <div class="project__links">
+                <a href="https://github.com/NgocTo/Helpdesk" target="_blank">Github</a>
+                <a href="https://nthelpdesk.azurewebsites.net/" target="_blank">See project</a>
+              </div>
             </div>
-            <div class="project__info project__links">
-              <a href="https://test.navi4d.world/" target="_blank">See project</a>
+            <div class="project__image">
+              <img src="images/projects/web-helpdesk-desktop-1600.webp" srcset="images/projects/web-helpdesk-desktop-800.webp 800w, images/projects/web-helpdesk-desktop-1600.webp 1600w" sizes="(width >= 801px) min(765px, 57vw), 92vw" width="1600" height="1051" alt="Helpdesk project Desktop view" loading="lazy">
             </div>
           </div>
-          <div class="project__item card">
-            <h4 class="project__title">Helpdesk</h4>
-            <div class="pills">
-              <div class="pill">ASP.NET</div>
-              <div class="pill">C#</div>
-            </div>
-            <slide-show class="slideshow">
-              <div class="slide active">
-                <img src="images/web-helpdesk-desktop.png" alt="Helpdesk project Desktop view">
+          <div class="project__details">
+            <n-tab class="tab">
+              <div class="tab__links" role="tablist" aria-label="Helpdesk details">
+                <button type="button" class="tab__link" role="tab" id="helpdesk-overview" aria-selected="true">Overview</button>
+                <button type="button" class="tab__link" role="tab" id="helpdesk-feature" aria-selected="false"><span class="tab__extra">MVP </span>Features</button>
+                <button type="button" class="tab__link" role="tab" id="helpdesk-challenge" aria-selected="false">Challenges<span class="tab__extra"> &amp; Solutions</span></button>
               </div>
-              <div class="slide">
-                <img src="images/web-helpdesk-mobile.png" alt="Helpdesk project Mobile view">
+              <div class="tab__content" role="tabpanel" aria-labelledby="helpdesk-overview" tabindex="0">
+                <p>This project is a basic Help Desk website that allows for employee and reports management. It was developed to practice the Model-View-Controller (MVC) architecture in ASP.NET Core while integrating asynchronous JavaScript for dynamic interactions.</p>
+                <p>The project is deployed on Microsoft Azure.</p>
               </div>
-
-              <div class="slide__controls">
-                <a class="prev slide__control" data-move="-1" aria-label="Previous">
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="images/icons.svg#icon-arrow-left"></use>
-                  </svg>
-                </a>
-                <a class="next slide__control" data-move="1" aria-label="Next">
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="images/icons.svg#icon-arrow-right"></use>
-                  </svg>
-                </a>
+              <div class="tab__content" role="tabpanel" aria-labelledby="helpdesk-feature" tabindex="0" hidden="until-found">
+                <ul>
+                  <li>Employee & Report Management systems</li>
+                  <li>ASP.NET MVC architecture for structured development</li>
+                  <li>Scaffolded authentication with Razor Pages and third-party Google OAuth</li>
+                  <li>PDF Report Generation using ASP.NET Core</li>
+                </ul>
               </div>
-
-              <div class="slide__caption">
-                <p id="caption"></p>
-              </div>
-
-              <div class="slide__thumbnails">
-                <div class="slide__thumbnail" data-index="0">
-                  <img src="images/web-helpdesk-desktop.png" alt="helpdesk website desktop thumbnail">
-                </div>
-                <div class="slide__thumbnail" data-index="1">
-                  <img src="images/web-helpdesk-mobile.png" alt="helpdesk website mobile thumbnail">
-                </div>
-              </div>
-            </slide-show>
-
-            <div class="project__info">
-              <n-tab class="tab">
-                <div class="tab__links">
-                  <div class="tab__link active" data-trigger="overview">Overview</div>
-                  <div class="tab__link" data-trigger="feature">MVP Features</div>
-                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
-                </div>
-                <div class="tab__content active" data-target="overview">
-                  <p>This project is a basic Help Desk website that allows for employee and reports management. It was developed to practice the Model-View-Controller (MVC) architecture in ASP.NET Core while integrating asynchronous JavaScript for dynamic interactions.</p>
-                  <p>The project is deployed on Microsoft Azure.</p>
-                </div>
-                <div class="tab__content" data-target="feature">
-                  <ul>
-                    <li>Employee & Report Management systems</li>
-                    <li>ASP.NET MVC architecture for structured development</li>
-                    <li>Scaffolded authentication with Razor Pages and third-party Google OAuth</li>
-                    <li>PDF Report Generation using ASP.NET Core</li>
-                  </ul>
-                </div>
-                <div class="tab__content" data-target="challenge">
-                  <h5 class="tab__title">Understanding Syntax and Learning by Doing</h5>
-                  <ul>
-                    <li><b>Challenges: </b>Since it had been about five years since I last worked on a C# project, I did not remember the syntax and and the project was totally a relearning process. Furthermore, at that time, I didn't have the core programming knowledge necessary for working with frameworks like ASP.NET.</li>
-                    <li><b>Solutions: </b>To overcome this, I re-familiarized myself with ASP.NET by building the project step by step, typing out code line by line and referencing official documentation whenever I encountered parts I didn't understand. This approach helped me rebuild my programming fundamentals with the ASP.NET framework and strengthen my understanding of its structure.</li>
-                  </ul>
-                  
-                  <h5 class="tab__title">Implementing Authentication Beyond Course Requirements</h5>
-                  <ul>
-                    <li><b>Challenges: </b>Wanting to challenge myself further, I decided to implement user authentication - a feature not required by the course. Working with OAuth login was overwhelming, and the biggest issue was me being afraid of breaking the project structure.</li>
-                    <li><b>Solutions: </b>To tackle this, I sought guidance from my professor, who helped me understand the necessary configurations with namespace. With this support, I successfully added a basic user account flow. Eventually, I managed to integrate Google OAuth login into the project</li>
-                  </ul>
-                  <p>Even though I couldn't implement other platforms like Twitter, Instagram, or Facebook due to more complex approval processes, researching different OAuth workflows for various platforms was a valuable learning experience.</p>
-                </div>
-              </n-tab>
-            </div>
-            
-            <div class="project__info project__links">
-              <a href="https://github.com/NgocTo/Helpdesk" target="_blank">Github</a>
-              <a href="https://nthelpdesk.azurewebsites.net/" target="_blank">See project</a>
-            </div>
-          </div>
-          <div class="project__item card">
-            <h4 class="project__title">Humber District Hospital</h4>
-            <div class="pills">
-              <div class="pill">ASP.NET</div>
-              <div class="pill">C#</div>
-            </div>
-
-            
-            <slide-show class="slideshow">
-              <div class="slide active">
-                <img src="images/web-khd.png" alt="Kirkland Hospital Project Desktop view">
-              </div>
-              <div class="slide">
-                <img src="images/web-khd-wireframe.png" alt="Wireframe Planning">
-              </div>
-
-              <div class="slide__controls">
-                <a class="prev slide__control" data-move="-1" aria-label="Previous">
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="images/icons.svg#icon-arrow-left"></use>
-                  </svg>
-                </a>
-                <a class="next slide__control" data-move="1" aria-label="Next">
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="images/icons.svg#icon-arrow-right"></use>
-                  </svg>
-                </a>
-              </div>
-
-              <div class="slide__caption">
-                <p id="caption"></p>
-              </div>
-
-              <div class="slide__thumbnails">
-                <div class="slide__thumbnail" data-index="0">
-                  <img src="images/web-khd.png" alt="kirkland website thumbnail">
-                </div>
-                <div class="slide__thumbnail" data-index="1">
-                  <img src="images/web-khd-wireframe.png" alt="wireframe thumbnail">
-                </div>
-              </div>
-            </slide-show>
-            <div class="project__info">
-              <n-tab class="tab">
-                <div class="tab__links">
-                  <div class="tab__link active" data-trigger="overview">Overview</div>
-                  <div class="tab__link" data-trigger="feature">MVP Features</div>
-                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
-                </div>
-                <div class="tab__content active" data-target="overview">
-                  <p>This group project, combining skills from both our Programming and Project Management classes, aimed to analyze and improve the existing Kirkland District Hospital website. In the project planning phase, we identified key flaws of the current website and the work flow, including difficulty to use the hospital services, lack of staff-patient interaction, poor UI, and workflow inefficiencies. As a result, we implemented targeted improvements to enhance the website's functionality, usability, and overall efficiency, applying both technical and strategic project management principles.</p>
-                </div>
-                <div class="tab__content" data-target="feature">
-                  <ul>
-                    <li>Content Management System</li>
-                    <li>Staff and Patient portal</li>
-                    <li>Customer Relations Management (Automated emails, communication with patients and donors)</li>
-                    <li>E-Commerce (for hospital bills)</li>
-                    <li>FAQ</li>
-                    <li>Giftshop</li>
-                    <li>Donation</li>
-                    <li>Job Opportunities</li>
-                    <li>Testimonial</li>
-                  </ul>
-                  <p>I'm responsible for the Staff and Patient portal, as well as the Testimonial feature in this project.</p>
-                </div>
-                <div class="tab__content" data-target="challenge">
-                  <ul>
-                    <li><b>Challenges: </b>As a foreign student and being new to programming, I initially struggled with understanding technical concepts and implementing complex features.</li>
-                    <li><b>Solutions: </b>To overcome this, I openly communicated with my teammates and took on basic feature development tasks while actively learning more about how to code from them. On the other hand, I actively contributed in wireframing and design to the project, ensuring a balanced and collaborative effort.</li>
-                  </ul>
-                </div>
-              </n-tab>
-            </div>
-            <div class="project__info project__links">
-              <a href="https://github.com/NgocTo/kdh" target="_blank">Github</a>
-              <a href="https://humberdistricthospital.azurewebsites.net/" target="_blank">See project</a>
-            </div>
-          </div>
-          <div class="project__item card">
-            <h4 class="project__title">CSS Animation</h4>
-            <div class="pills">
-              <div class="pill">HTML</div>
-              <div class="pill">CSS</div>
-              <div class="pill">JS</div>
-            </div>
-            <div class="project__info">
-              <img src="images/web-animation.png" alt="responsive image of animation project">
-            </div>
-            <div class="project__info">
-              <n-tab class="tab">
-                <div class="tab__links">
-                  <div class="tab__link active" data-trigger="overview">Overview</div>
-                  <div class="tab__link" data-trigger="feature">MVP Features</div>
-                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
-                </div>
-                <div class="tab__content active" data-target="overview">
-                  <p>This project is a fun project on CSS Animation and Transition practice</p>
-                </div>
-                <div class="tab__content" data-target="feature">
-                  <ul>
-                    <li>Most of the shapes are made using CSS</li>
-                    <li>The animation are coded with CSS animation</li>
-                    <li>Sky colour transition with Javascript on click event</li>
-                  </ul>
-                </div>
-                <div class="tab__content" data-target="challenge">
-                  <ul>
-                    <li><b>Challenges: </b>One of the biggest challenges in this project was coding the shapes themselves. Creating precise shapes with only CSS took a lot of trial and error</li>
-                    <li><b>Solutions: </b>To manage this, I tackled the project piece by piece, coding each element patiently. For the shapes I couldn't quite get right with CSS alone, I used actual images as a workaround. In the end, I was able to complete everything on time.</li>
-                  </ul>
-                  <p>Despite the challenges, I found the process really fun. One of my favorite parts of the project is the sky animation — the sky colour changes dynamically based on the position of the sun.</p>
-                </div>
-              </n-tab>
-            </div>
-            <div class="project__info project__links">
-              <a href="https://github.com/NgocTo/CSS-Animation" target="_blank">Github</a>
-              <a href="https://ngocto.github.io/CSS-Animation/" target="_blank">See project</a>
-            </div>
-          </div>
-        </div>
-        <div id="mobapp" class="project__container hide" data-target="mobapp">
-          <h3>Mobile Applications</h3>
-          <div class="project__item card">
-            <h4 class="project__title">OnTrack</h4>
-            <div class="pills">
-              <div class="pill">Kotlin</div>
-              <div class="pill">Android</div>
-              <div class="pill">Firebase</div>
-              <div class="pill">Material 3</div>
-            </div>
-            <slide-show class="slideshow">
-              <div class="slide active">
-                <img src="images/mobile-ontrack.png" alt="OnTrack create house, expenses and add expense screens">
-              </div>
-              <div class="slide">
-                <img src="images/mobile-ontrack-screens.png" alt="Join house, edit expense, roommates and about screens">
-              </div>
-              <div class="slide">
-                <img src="images/mobile-ontrack-stylekit.png" alt="Style kit">
-              </div>
-
-              <div class="slide__controls">
-                <a class="prev slide__control" data-move="-1" aria-label="Previous">
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="images/icons.svg#icon-arrow-left"></use>
-                  </svg>
-                </a>
-                <a class="next slide__control" data-move="1" aria-label="Next">
-                  <svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="images/icons.svg#icon-arrow-right"></use>
-                  </svg>
-                </a>
-              </div>
-
-              <div class="slide__caption">
-                <p id="caption"></p>
-              </div>
-
-              <div class="slide__thumbnails">
-                <div class="slide__thumbnail" data-index="0">
-                  <img src="images/mobile-ontrack.png" alt="ontrack app thumbnail">
-                </div>
-                <div class="slide__thumbnail" data-index="1">
-                  <img src="images/mobile-ontrack-screens.png" alt="ontrack screens thumbnail">
-                </div>
-                <div class="slide__thumbnail" data-index="2">
-                  <img src="images/mobile-ontrack-stylekit.png" alt="ontrack style kit thumbnail">
-                </div>
-              </div>
-            </slide-show>
-
-            <div class="project__info">
-              <n-tab class="tab">
-                <div class="tab__links">
-                  <div class="tab__link active" data-trigger="overview">Overview</div>
-                  <div class="tab__link" data-trigger="feature">MVP Features</div>
-                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
-                </div>
-                <div class="tab__content active" data-target="overview">
-                  <p>OnTrack is an Android app that helps roommates keep track of the bills they share, such as rent, groceries, utilities and takeout. It was built by a team of two.</p>
-                  <p>One roommate creates a house and the others join with a 6-character code, so nobody needs an account or a password. A bill added on one phone shows up on everyone's.</p>
-                  <p>I was responsible for the design of the whole app, building the house, roommates and about screens.</p>
-                </div>
-                <div class="tab__content" data-target="feature">
-                  <ul>
-                    <li>Create a house, or join one with a house code</li>
-                    <li>Add, edit and delete shared expenses, with one or more payers</li>
-                    <li>Total spending of the house for the month</li>
-                    <li>Live updates between roommates in the same house</li>
-                    <li>Roommate list, where the owner can remove a roommate</li>
-                    <li>Share the house code from the app</li>
-                  </ul>
-                  <h5 class="tab__title">My role</h5>
-                  <ul>
-                    <li><b>UI/UX:</b> designed the whole app, including the logo, colours, icons, illustrations and all the screens</li>
-                    <li><b>Android:</b> built the create and join house, roommates and about screens, and refined the layout of the expense list and form</li>
-                    <li><b>Shared code:</b> set up the theme, common styles and header used on all screens, and refactored the view models to use StateFlow</li>
-                  </ul>
-                </div>
-                <div class="tab__content" data-target="challenge">
-                  <h5 class="tab__title">Making Expenses Easy to Add</h5>
-                  <ul>
-                    <li><b>Challenges: </b>If adding a bill takes too long, roommates get lazy and stop doing it. The form needed an amount, a description, a category, who paid and who shares it.</li>
-                    <li><b>Solutions: </b>I set defaults for everything except the amount. You are the payer, everyone shares the bill, and the category is Other. The description is optional and falls back to the category name. I also placed Paid by and Shared by side by side to keep the form short.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Keeping the Expense List Easy to Scan</h5>
-                  <ul>
-                    <li><b>Challenges: </b>The amount was next to the text, so a long description or several payers would wrap into three or four lines. The amount also looked too big next to the title.</li>
-                    <li><b>Solutions: </b>I compared several row layouts with short and long content. The final one has the description and the amount on the first line, then who paid and how many people share it on their own lines.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Making Digital Numbers Readable</h5>
-                  <ul>
-                    <li><b>Challenges: </b>I wanted the money to look like a calculator display, but in the first font we used, the decimal point sat below the digits. The next one fixed that, but its thin digits were hard to read and the point was squeezed between them.</li>
-                    <li><b>Solutions: </b>I compared more digital fonts in a mockup of the app, then picked a bold one and added space around the decimal point.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Keeping the Header Consistent</h5>
-                  <ul>
-                    <li><b>Challenges: </b>Some screens have a back button and some don't, so the title jumped to a different place on every screen.</li>
-                    <li><b>Solutions: </b>I made one shared header with a centred title. The main screen shows the logo where the back button would be, so the title stays in the same place.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Rejoining the Same House</h5>
-                  <ul>
-                    <li><b>Challenges: </b>There are no accounts, so a roommate who left and joined again was added as a new person.</li>
-                    <li><b>Solutions: </b>I used the anonymous sign-in ID as the roommate ID. When someone joins again from the same phone, the app finds their old record and makes it active instead of adding a duplicate.</li>
-                  </ul>
-                </div>
-              </n-tab>
-            </div>
-          </div>
-        </div>
-        <div id="unity" class="project__container hide" data-target="unity">
-          <h3>Unity</h3>
-          <div class="project__item card">
-            <h4 class="project__title">Candy Land</h4>
-            <div class="pills">
-              <div class="pill">Unity</div>
-              <div class="pill">C#</div>
-              <div class="pill">2D</div>
-            </div>
-            <div class="project__info grid__image">
-              <div class="grid__image-container">
-                <img src="images/unity-candyland.png" alt="Unity Engine - Candy Land">
-              </div>
-              <div class="grid__image-container">
-                <img src="images/unity-candyland-1.png" alt="Unity Engine - Candy Land gameplay">
-              </div>
-            </div>
-            <div class="project__info">
-              <n-tab class="tab">
-                <div class="tab__links">
-                  <div class="tab__link active" data-trigger="overview">Overview</div>
-                  <div class="tab__link" data-trigger="feature">MVP Features</div>
-                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
-                </div>
-                <div class="tab__content active" data-target="overview">
-                  <p>A practice Unity game project that is similar to Flappy Bird.</p>
-                </div>
-                <div class="tab__content" data-target="feature">
-                  <ul>
-                    <li>Tap or click to make the candy bird flap and stay airborne</li>
-                    <li>Avoid obstacles by navigating through the gaps</li>
-                    <li>The game is available online or on PC with scalable resolution/fullscreen</li>
-                  </ul>
-                </div>
-                <div class="tab__content" data-target="challenge">
-                  <h5 class="tab__title">Keeping the Code Organized</h5>
-                  <ul>
-                    <li><b>Challenges: </b>As someone new to Unity, it was overwhelming at first to structure the code in a clean and manageable way. Managing game logic, transitions, and organizing scripts across scenes quickly got messy.</li>
-                    <li><b>Solutions: </b>I followed the in class example to grasp the logic behind the code. While the structure wasn't perfect, the process helped me understand better ways to organize things for my future projects.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Balancing Visuals and Time</h5>
-                  <ul>
-                    <li><b>Challenges: </b>I ended up adding a lot of visual elements, which made it harder to manage and optimize the game within the deadline. I couldn't fine-tune every corner of the gameplay.</li>
-                    <li><b>Solutions: </b>I focused on what mattered most—getting a playable, visually appealing game ready and got it finished. Even though the project took longer than it was supposed to, I was very happy with the result of the parallax that I planned out.</li>
-                  </ul>
-                </div>
-              </n-tab>
-            </div>
-            <div class="project__info project__links">
-              <a href="https://github.com/NgocTo/CandyLand" target="_blank">Github</a>
-              <a href="https://narynne.itch.io/candyland" target="_blank">See project</a>
-            </div>
-          </div>
-          <div class="project__item card">
-            <h4 class="project__title">Ship Assault</h4>
-            <div class="pills">
-              <div class="pill">Unity</div>
-              <div class="pill">C#</div>
-              <div class="pill">2D</div>
-            </div>
-            <div class="project__info grid__image">
-              <div class="grid__image-container">
-                <img src="images/unity-shipassault.png" alt="Unity Engine - Ship Assault">
-              </div>
-              <div class="grid__image-container">
-                <img src="images/unity-shipassault-1.png" alt="Unity Engine - Ship Assault gameplay">
-              </div>
-            </div>
-            <div class="project__info">
-              <n-tab class="tab">
-                <div class="tab__links">
-                  <div class="tab__link active" data-trigger="overview">Overview</div>
-                  <div class="tab__link" data-trigger="feature">MVP Features</div>
-                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
-                </div>
-                <div class="tab__content active" data-target="overview">
-                  <p>Unity game project that focuses on 2D control and shooting at enemies.</p>
-                </div>
-                <div class="tab__content" data-target="feature">
-                  <ul>
-                    <li>Player controls ship in a 2D water-based map.</li>
-                    <li>Enemy ships spawn in waves. Player gains points by shooting down the enemy ship.</li>
-                    <li>Player can choose the game's difficulty level, which affects how fast and how many enemy ships appear.</li>
-                    <li>The map layout is carefully designed with details.</li>
-                    <li>Explosion sprites are triggered upon enemy ship destruction.</li>
-                  </ul>
-                </div>
-                <div class="tab__content" data-target="challenge">
-                  <h5 class="tab__title">Making the Ship Rotate Smoothly</h5>
-                  <ul>
-                    <li><b>Challenges: </b>Initially, making the ship rotate smoothly based on player input was tricky. I wanted the ship to feel responsive but natural, avoiding stiff or awkward movement.</li>
-                    <li><b>Solutions: </b>I watched multiple tutorials on YouTube, and reviewed demo code from class. After trial and error, I implemented a solution that resulted in smooth rotation based on directional input. It really gave the movement a more polished touch.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Helping Enemy Ships Find Their Way</h5>
-                  <ul>
-                    <li><b>Challenges: </b>Due to the stage layout I built, I noticed the gameplay was too easy at certain points even at high difficulty. The enemy ships couldn't navigate around the environment well.</li>
-                    <li><b>Solutions: </b>I tried several online tutorials and AI navigation methods, including Unity's built-in NavMesh and alternative 2D pathfinding solutions. Unfortunately, I couldn't get it fully working before the deadline. After submission, I reached out to my professor, but we didn't get the chance to go through the code. Even though it's unfinished, it's an area I'm motivated to improve in for future projects.</li>
-                  </ul>
-                </div>
-              </n-tab>
-            </div>
-            <div class="project__info project__links">
-              <a href="https://github.com/NgocTo/ShipAssault" target="_blank">Github</a>
-              <a href="https://narynne.itch.io/shipassault" target="_blank">See project</a>
-            </div>
-          </div>
-          <div class="project__item card">
-            <h4 class="project__title">Golf House</h4>
-            <div class="pills">
-              <div class="pill">Unity</div>
-              <div class="pill">C#</div>
-              <div class="pill">3D</div>
-            </div>
-            <div class="project__info grid__image">
-              <div class="grid__image-container">
-                <img src="images/unity-golfhouse.png" alt="Unity Engine - Golf House">
-              </div>
-              <div class="grid__image-container">
-                <img src="images/unity-golfhouse-1.png" alt="Unity Engine - Golf House gameplay">
-              </div>
-            </div>
-            <div class="project__info">
-              <n-tab class="tab">
-                <div class="tab__links">
-                  <div class="tab__link active" data-trigger="overview">Overview</div>
-                  <div class="tab__link" data-trigger="feature">MVP Features</div>
-                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
-                </div>
-                <div class="tab__content active" data-target="overview">
-                  <p>Unity game project that focuses on 3D first person view.</p>
-                </div>
-                <div class="tab__content" data-target="feature">
-                  <ul>
-                    <li>Player moves around in a 3D environment.</li>
-                    <li>Player needs to hit the golf ball into the flag to clear the stage.</li>
-                    <li>There are obstacles on the way that the ball needs to avoid, or traps that can reset the stage.</li>
-                  </ul>
-                </div>
-                <div class="tab__content" data-target="challenge">
-                  <h5 class="tab__title">Keeping the Scale Realistic</h5>
-                  <ul>
-                    <li><b>Challenges: </b>Designing the map took a lot of time because I tend to pick up the small details to fix without focusing on the important features.</li>
-                    <li><b>Solutions: </b>Multiple times, I had to make the decision to cut down on the scale that I initially envisioned in order to meet the deadline. I finished the project in time at the end, however, planning out the scale and the details would definitely help in future projects.</li>
-                  </ul>
-
-                  <h5 class="tab__title">Testing in a Heavy Scene</h5>
-                  <ul>
-                    <li><b>Challenges: </b>Debugging time took tremendously long</li>
-                    <li><b>Solutions: </b>Because of the assets and the amount of objects I put in the scene, it took a lot of time to load and test each change. I could not develop the game as efficiently as I wanted, but I would love to learn more to optimize the workflow in game development in Unity.</li>
-                  </ul>
-                </div>
-              </n-tab>
-            </div>
-            <div class="project__info project__links">
-            
-              <a href="https://github.com/NgocTo/GolfHouse" target="_blank">Github</a>
-              <a href="https://narynne.itch.io/golfhouse" target="_blank">See project</a>
-            </div>
-          </div>
-        </div>
-        
-        <div id="java" class="project__container hide" data-target="java">
-          <h3>Java</h3>
-          <div class="project__item card">
-            <h4 class="project__title">Student Loan Calculator</h4>
-            <div class="pills">
-              <div class="pill">Java</div>
-              <div class="pill">JavaSwing</div>
-            </div>
-            <div class="project__info">
-              <img src="images/java-calculator.jpg" alt="Student Loan Calculator">
-            </div>
-            <div class="project__info">
-              <n-tab class="tab">
-                <div class="tab__links">
-                  <div class="tab__link active" data-trigger="overview">Overview</div>
-                  <div class="tab__link" data-trigger="feature">MVP Features</div>
-                  <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
-                </div>
-                <div class="tab__content active" data-target="overview">
-                  <p>A student loan calculator</p>
-                </div>
-                <div class="tab__content" data-target="feature">
-                  <ul>
-                    <li></li>
-                  </ul>
-                </div>
-                <div class="tab__content" data-target="challenge">
-                  <ul>
-                    <li><b>Challenges: </b></li>
-                    <li><b>Solutions: </b></li>
-                  </ul>
-                </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="helpdesk-challenge" tabindex="0" hidden="until-found">
+                <h3 class="tab__title">Understanding Syntax and Learning by Doing</h3>
+                <ul>
+                  <li><b>Challenges: </b>Since it had been about five years since I last worked on a C# project, I did not remember the syntax and and the project was totally a relearning process. Furthermore, at that time, I didn't have the core programming knowledge necessary for working with frameworks like ASP.NET.</li>
+                  <li><b>Solutions: </b>To overcome this, I re-familiarized myself with ASP.NET by building the project step by step, typing out code line by line and referencing official documentation whenever I encountered parts I didn't understand. This approach helped me rebuild my programming fundamentals with the ASP.NET framework and strengthen my understanding of its structure.</li>
+                </ul>
                 
-              </n-tab>
+                <h3 class="tab__title">Implementing Authentication Beyond Course Requirements</h3>
+                <ul>
+                  <li><b>Challenges: </b>Wanting to challenge myself further, I decided to implement user authentication - a feature not required by the course. Working with OAuth login was overwhelming, and the biggest issue was me being afraid of breaking the project structure.</li>
+                  <li><b>Solutions: </b>To tackle this, I sought guidance from my professor, who helped me understand the necessary configurations with namespace. With this support, I successfully added a basic user account flow. Eventually, I managed to integrate Google OAuth login into the project</li>
+                </ul>
+                <p>Even though I couldn't implement other platforms like Twitter, Instagram, or Facebook due to more complex approval processes, researching different OAuth workflows for various platforms was a valuable learning experience.</p>
+              </div>
+            </n-tab>
+            <slide-show class="slideshow">
+              <div class="slide active">
+                <img src="images/projects/web-helpdesk-mobile-1600.webp" srcset="images/projects/web-helpdesk-mobile-800.webp 800w, images/projects/web-helpdesk-mobile-1600.webp 1600w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="1600" height="931" alt="Helpdesk project Mobile view" loading="lazy">
+              </div>
+            </slide-show>
+          </div>
+        </article>
+
+        <article class="project" id="humber-district-hospital" data-type="Web" data-skills="JavaScript, C#, ASP.NET" style="--project-color: #1f5a8c" hidden>
+          <div class="project__banner">
+            <div class="project__info">
+              <span class="project__type">Web</span>
+              <h2 class="project__title">Humber District Hospital</h2>
+              <p class="project__intro">A hospital website redesign with a staff and patient portal</p>
+              <ul class="project__tools">
+                <li>ASP.NET</li>
+                <li>C#</li>
+              </ul>
+              <div class="project__links">
+                <a href="https://github.com/NgocTo/kdh" target="_blank">Github</a>
+                <a href="https://humberdistricthospital.azurewebsites.net/" target="_blank">See project</a>
+              </div>
+            </div>
+            <div class="project__image">
+              <img src="images/projects/web-khd-900.webp" srcset="images/projects/web-khd-800.webp 800w, images/projects/web-khd-900.webp 900w" sizes="(width >= 801px) min(765px, 57vw), 92vw" width="900" height="515" alt="Kirkland Hospital Project Desktop view" loading="lazy">
             </div>
           </div>
-        </div>
-      </section>
-      <!-- Projects Navigation -->
-      <section id="projects__navigation">
-        <div class="card">
-          <h2 class="d-none">Languages</h2>
-          <div class="list-circle column">
-            <a class="list-circle__item" href="#webapp" data-trigger="webapp">
-              <div class="progress-container">
-                <p class="list-circle__text">Web App</p>
+          <div class="project__details">
+            <n-tab class="tab">
+              <div class="tab__links" role="tablist" aria-label="Humber District Hospital details">
+                <button type="button" class="tab__link" role="tab" id="humber-district-hospital-overview" aria-selected="true">Overview</button>
+                <button type="button" class="tab__link" role="tab" id="humber-district-hospital-feature" aria-selected="false"><span class="tab__extra">MVP </span>Features</button>
+                <button type="button" class="tab__link" role="tab" id="humber-district-hospital-challenge" aria-selected="false">Challenges<span class="tab__extra"> &amp; Solutions</span></button>
               </div>
-            </a>
-            <a class="list-circle__item" href="#mobapp" data-trigger="mobapp">
-              <div class="progress-container">
-                <p class="list-circle__text">Mobile App</p>
+              <div class="tab__content" role="tabpanel" aria-labelledby="humber-district-hospital-overview" tabindex="0">
+                <p>This group project, combining skills from both our Programming and Project Management classes, aimed to analyze and improve the existing Kirkland District Hospital website. In the project planning phase, we identified key flaws of the current website and the work flow, including difficulty to use the hospital services, lack of staff-patient interaction, poor UI, and workflow inefficiencies. As a result, we implemented targeted improvements to enhance the website's functionality, usability, and overall efficiency, applying both technical and strategic project management principles.</p>
               </div>
-            </a>
-            <a class="list-circle__item" href="#unity" data-trigger="unity">
-              <div class="progress-container">
-                <p class="list-circle__text">Unity</p>
+              <div class="tab__content" role="tabpanel" aria-labelledby="humber-district-hospital-feature" tabindex="0" hidden="until-found">
+                <ul>
+                  <li>Content Management System</li>
+                  <li>Staff and Patient portal</li>
+                  <li>Customer Relations Management (Automated emails, communication with patients and donors)</li>
+                  <li>E-Commerce (for hospital bills)</li>
+                  <li>FAQ</li>
+                  <li>Giftshop</li>
+                  <li>Donation</li>
+                  <li>Job Opportunities</li>
+                  <li>Testimonial</li>
+                </ul>
+                <p>I'm responsible for the Staff and Patient portal, as well as the Testimonial feature in this project.</p>
               </div>
-            </a>
-            <a class="list-circle__item" href="#java" data-trigger="java">
-              <div class="progress-container">
-                <p class="list-circle__text">Java</p>
+              <div class="tab__content" role="tabpanel" aria-labelledby="humber-district-hospital-challenge" tabindex="0" hidden="until-found">
+                <ul>
+                  <li><b>Challenges: </b>As a foreign student and being new to programming, I initially struggled with understanding technical concepts and implementing complex features.</li>
+                  <li><b>Solutions: </b>To overcome this, I openly communicated with my teammates and took on basic feature development tasks while actively learning more about how to code from them. On the other hand, I actively contributed in wireframing and design to the project, ensuring a balanced and collaborative effort.</li>
+                </ul>
               </div>
-            </a>
+            </n-tab>
+            <slide-show class="slideshow">
+              <div class="slide active">
+                <img src="images/projects/web-khd-wireframe-1600.webp" srcset="images/projects/web-khd-wireframe-800.webp 800w, images/projects/web-khd-wireframe-1600.webp 1600w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="1600" height="816" alt="Wireframe Planning" loading="lazy">
+              </div>
+            </slide-show>
           </div>
+        </article>
+
+        <article class="project" id="css-animation" data-type="Web" data-skills="JavaScript" style="--project-color: #7a3350" hidden>
+          <div class="project__banner">
+            <div class="project__info">
+              <span class="project__type">Web</span>
+              <h2 class="project__title">CSS Animation</h2>
+              <p class="project__intro">A small scene drawn and animated with CSS</p>
+              <ul class="project__tools">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JS</li>
+              </ul>
+              <div class="project__links">
+                <a href="https://github.com/NgocTo/CSS-Animation" target="_blank">Github</a>
+                <a href="https://ngocto.github.io/CSS-Animation/" target="_blank">See project</a>
+              </div>
+            </div>
+            <div class="project__image">
+              <img src="images/projects/web-animation-900.webp" srcset="images/projects/web-animation-800.webp 800w, images/projects/web-animation-900.webp 900w" sizes="(width >= 801px) min(765px, 57vw), 92vw" width="900" height="515" alt="responsive image of animation project" loading="lazy">
+            </div>
+          </div>
+          <div class="project__details">
+            <n-tab class="tab">
+              <div class="tab__links" role="tablist" aria-label="CSS Animation details">
+                <button type="button" class="tab__link" role="tab" id="css-animation-overview" aria-selected="true">Overview</button>
+                <button type="button" class="tab__link" role="tab" id="css-animation-feature" aria-selected="false"><span class="tab__extra">MVP </span>Features</button>
+                <button type="button" class="tab__link" role="tab" id="css-animation-challenge" aria-selected="false">Challenges<span class="tab__extra"> &amp; Solutions</span></button>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="css-animation-overview" tabindex="0">
+                <p>This project is a fun project on CSS Animation and Transition practice</p>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="css-animation-feature" tabindex="0" hidden="until-found">
+                <ul>
+                  <li>Most of the shapes are made using CSS</li>
+                  <li>The animation are coded with CSS animation</li>
+                  <li>Sky colour transition with Javascript on click event</li>
+                </ul>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="css-animation-challenge" tabindex="0" hidden="until-found">
+                <ul>
+                  <li><b>Challenges: </b>One of the biggest challenges in this project was coding the shapes themselves. Creating precise shapes with only CSS took a lot of trial and error</li>
+                  <li><b>Solutions: </b>To manage this, I tackled the project piece by piece, coding each element patiently. For the shapes I couldn't quite get right with CSS alone, I used actual images as a workaround. In the end, I was able to complete everything on time.</li>
+                </ul>
+                <p>Despite the challenges, I found the process really fun. One of my favorite parts of the project is the sky animation — the sky colour changes dynamically based on the position of the sun.</p>
+              </div>
+            </n-tab>
+            <slide-show class="slideshow">
+              <div class="slide active">
+                <img src="images/projects/web-animation-900.webp" srcset="images/projects/web-animation-800.webp 800w, images/projects/web-animation-900.webp 900w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="900" height="515" alt="responsive image of animation project" loading="lazy">
+              </div>
+            </slide-show>
+          </div>
+        </article>
+
+        <article class="project" id="ontrack" data-type="App" data-skills="Kotlin, UI/UX" data-hash="mobapp" style="--project-color: #4a3f5e" hidden>
+          <div class="project__banner">
+            <div class="project__info">
+              <span class="project__type">App</span>
+              <h2 class="project__title">OnTrack</h2>
+              <p class="project__intro">Shared bills for roommates, joined with a house code</p>
+              <ul class="project__tools">
+                <li>Kotlin</li>
+                <li>Android</li>
+                <li>Firebase</li>
+                <li>Material 3</li>
+              </ul>
+            </div>
+            <div class="project__image">
+              <img src="images/projects/mobile-ontrack-1600.webp" srcset="images/projects/mobile-ontrack-800.webp 800w, images/projects/mobile-ontrack-1600.webp 1600w" sizes="(width >= 801px) min(765px, 57vw), 92vw" width="1600" height="1050" alt="OnTrack create house, expenses and add expense screens" loading="lazy">
+            </div>
+          </div>
+          <div class="project__details">
+            <n-tab class="tab">
+              <div class="tab__links" role="tablist" aria-label="OnTrack details">
+                <button type="button" class="tab__link" role="tab" id="ontrack-overview" aria-selected="true">Overview</button>
+                <button type="button" class="tab__link" role="tab" id="ontrack-feature" aria-selected="false"><span class="tab__extra">MVP </span>Features</button>
+                <button type="button" class="tab__link" role="tab" id="ontrack-challenge" aria-selected="false">Challenges<span class="tab__extra"> &amp; Solutions</span></button>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="ontrack-overview" tabindex="0">
+                <p>OnTrack is an Android app that helps roommates keep track of the bills they share, such as rent, groceries, utilities and takeout. It was built by a team of two.</p>
+                <p>One roommate creates a house and the others join with a 6-character code, so nobody needs an account or a password. A bill added on one phone shows up on everyone's.</p>
+                <p>I was responsible for the design of the whole app, building the house, roommates and about screens.</p>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="ontrack-feature" tabindex="0" hidden="until-found">
+                <ul>
+                  <li>Create a house, or join one with a house code</li>
+                  <li>Add, edit and delete shared expenses, with one or more payers</li>
+                  <li>Total spending of the house for the month</li>
+                  <li>Live updates between roommates in the same house</li>
+                  <li>Roommate list, where the owner can remove a roommate</li>
+                  <li>Share the house code from the app</li>
+                </ul>
+                <h3 class="tab__title">My role</h3>
+                <ul>
+                  <li><b>UI/UX:</b> designed the whole app, including the logo, colours, icons, illustrations and all the screens</li>
+                  <li><b>Android:</b> built the create and join house, roommates and about screens, and refined the layout of the expense list and form</li>
+                  <li><b>Shared code:</b> set up the theme, common styles and header used on all screens, and refactored the view models to use StateFlow</li>
+                </ul>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="ontrack-challenge" tabindex="0" hidden="until-found">
+                <h3 class="tab__title">Making Expenses Easy to Add</h3>
+                <ul>
+                  <li><b>Challenges: </b>If adding a bill takes too long, roommates get lazy and stop doing it. The form needed an amount, a description, a category, who paid and who shares it.</li>
+                  <li><b>Solutions: </b>I set defaults for everything except the amount. You are the payer, everyone shares the bill, and the category is Other. The description is optional and falls back to the category name. I also placed Paid by and Shared by side by side to keep the form short.</li>
+                </ul>
+
+                <h3 class="tab__title">Keeping the Expense List Easy to Scan</h3>
+                <ul>
+                  <li><b>Challenges: </b>The amount was next to the text, so a long description or several payers would wrap into three or four lines. The amount also looked too big next to the title.</li>
+                  <li><b>Solutions: </b>I compared several row layouts with short and long content. The final one has the description and the amount on the first line, then who paid and how many people share it on their own lines.</li>
+                </ul>
+
+                <h3 class="tab__title">Making Digital Numbers Readable</h3>
+                <ul>
+                  <li><b>Challenges: </b>I wanted the money to look like a calculator display, but in the first font we used, the decimal point sat below the digits. The next one fixed that, but its thin digits were hard to read and the point was squeezed between them.</li>
+                  <li><b>Solutions: </b>I compared more digital fonts in a mockup of the app, then picked a bold one and added space around the decimal point.</li>
+                </ul>
+
+                <h3 class="tab__title">Keeping the Header Consistent</h3>
+                <ul>
+                  <li><b>Challenges: </b>Some screens have a back button and some don't, so the title jumped to a different place on every screen.</li>
+                  <li><b>Solutions: </b>I made one shared header with a centred title. The main screen shows the logo where the back button would be, so the title stays in the same place.</li>
+                </ul>
+
+                <h3 class="tab__title">Rejoining the Same House</h3>
+                <ul>
+                  <li><b>Challenges: </b>There are no accounts, so a roommate who left and joined again was added as a new person.</li>
+                  <li><b>Solutions: </b>I used the anonymous sign-in ID as the roommate ID. When someone joins again from the same phone, the app finds their old record and makes it active instead of adding a duplicate.</li>
+                </ul>
+              </div>
+            </n-tab>
+            <slide-show class="slideshow">
+              <div class="slide active">
+                <img src="images/projects/mobile-ontrack-screens-1600.webp" srcset="images/projects/mobile-ontrack-screens-800.webp 800w, images/projects/mobile-ontrack-screens-1600.webp 1600w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="1600" height="1050" alt="Join house, edit expense, roommates and about screens" loading="lazy">
+              </div>
+              <div class="slide">
+                <img src="images/projects/mobile-ontrack-stylekit-1600.webp" srcset="images/projects/mobile-ontrack-stylekit-800.webp 800w, images/projects/mobile-ontrack-stylekit-1600.webp 1600w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="1600" height="1050" alt="Style kit" loading="lazy">
+              </div>
+              <div class="slide__thumbnails">
+                <button type="button" class="slide__thumbnail" aria-label="Show Join house, edit expense, roommates and about screens" aria-pressed="true">
+                  <img src="images/projects/mobile-ontrack-screens-240.webp" width="92" height="62" alt="" loading="lazy">
+                </button>
+                <button type="button" class="slide__thumbnail" aria-label="Show Style kit" aria-pressed="false">
+                  <img src="images/projects/mobile-ontrack-stylekit-240.webp" width="92" height="62" alt="" loading="lazy">
+                </button>
+              </div>
+            </slide-show>
+          </div>
+        </article>
+
+        <article class="project" id="student-loan-calculator" data-type="App" data-skills="" data-hash="java" style="--project-color: #8a5a2b" hidden>
+          <div class="project__banner">
+            <div class="project__info">
+              <span class="project__type">App</span>
+              <h2 class="project__title">Student Loan Calculator</h2>
+              <p class="project__intro">A desktop calculator built with Java Swing</p>
+              <ul class="project__tools">
+                <li>Java</li>
+                <li>JavaSwing</li>
+              </ul>
+            </div>
+            <div class="project__image">
+              <img src="images/projects/java-calculator-606.webp" srcset="images/projects/java-calculator-606.webp 606w" sizes="(width >= 801px) min(765px, 57vw), 92vw" width="606" height="628" alt="Student Loan Calculator" loading="lazy">
+            </div>
+          </div>
+          <div class="project__details">
+            <n-tab class="tab">
+              <div class="tab__links" role="tablist" aria-label="Student Loan Calculator details">
+                <button type="button" class="tab__link" role="tab" id="student-loan-calculator-overview" aria-selected="true">Overview</button>
+                <button type="button" class="tab__link" role="tab" id="student-loan-calculator-feature" aria-selected="false"><span class="tab__extra">MVP </span>Features</button>
+                <button type="button" class="tab__link" role="tab" id="student-loan-calculator-challenge" aria-selected="false">Challenges<span class="tab__extra"> &amp; Solutions</span></button>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="student-loan-calculator-overview" tabindex="0">
+                <p>A student loan calculator</p>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="student-loan-calculator-feature" tabindex="0" hidden="until-found">
+                <ul>
+                  <li>Form for the student's ID, name and address, with a dropdown for the province</li>
+                  <li>Separate amounts for CSL and OSL loans</li>
+                  <li>Buttons to add a student or clear the form</li>
+                  <li>Second window for the repayment calculation</li>
+                </ul>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="student-loan-calculator-challenge" tabindex="0" hidden="until-found">
+                <h3 class="tab__title">Arranging the Form</h3>
+                <ul>
+                  <li><b>Challenges: </b>The form has many labels and fields of different widths, and each one had to sit in its own place.</li>
+                  <li><b>Solutions: </b>I used a Java layout to line up the labels and fields in rows and columns.</li>
+                </ul>
+
+                <h3 class="tab__title">Connecting Two Windows</h3>
+                <ul>
+                  <li><b>Challenges: </b>The student form and the repayment calculation are in separate windows, and the two had to communicate with each other.</li>
+                </ul>
+              </div>
+            </n-tab>
+            <slide-show class="slideshow">
+              <div class="slide active">
+                <img src="images/projects/java-calculator-606.webp" srcset="images/projects/java-calculator-606.webp 606w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="606" height="628" alt="Student Loan Calculator" loading="lazy">
+              </div>
+            </slide-show>
+          </div>
+        </article>
+
+        <article class="project" id="candy-land" data-type="Game" data-skills="C#" data-hash="unity" style="--project-color: #a34a78" hidden>
+          <div class="project__banner">
+            <div class="project__info">
+              <span class="project__type">Game</span>
+              <h2 class="project__title">Candy Land</h2>
+              <p class="project__intro">Tap to fly through a candy sky</p>
+              <ul class="project__tools">
+                <li>Unity</li>
+                <li>C#</li>
+                <li>2D</li>
+              </ul>
+              <div class="project__links">
+                <a href="https://github.com/NgocTo/CandyLand" target="_blank">Github</a>
+                <a href="https://narynne.itch.io/candyland" target="_blank">See project</a>
+              </div>
+            </div>
+            <div class="project__image">
+              <img src="images/projects/unity-candyland-1-1081.webp" srcset="images/projects/unity-candyland-1-800.webp 800w, images/projects/unity-candyland-1-1081.webp 1081w" sizes="(width >= 801px) min(765px, 57vw), 92vw" width="1081" height="603" alt="Unity Engine - Candy Land gameplay" loading="lazy">
+            </div>
+          </div>
+          <div class="project__details">
+            <n-tab class="tab">
+              <div class="tab__links" role="tablist" aria-label="Candy Land details">
+                <button type="button" class="tab__link" role="tab" id="candy-land-overview" aria-selected="true">Overview</button>
+                <button type="button" class="tab__link" role="tab" id="candy-land-feature" aria-selected="false"><span class="tab__extra">MVP </span>Features</button>
+                <button type="button" class="tab__link" role="tab" id="candy-land-challenge" aria-selected="false">Challenges<span class="tab__extra"> &amp; Solutions</span></button>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="candy-land-overview" tabindex="0">
+                <p>A practice Unity game project that is similar to Flappy Bird.</p>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="candy-land-feature" tabindex="0" hidden="until-found">
+                <ul>
+                  <li>Tap or click to make the candy bird flap and stay airborne</li>
+                  <li>Avoid obstacles by navigating through the gaps</li>
+                  <li>The game is available online or on PC with scalable resolution/fullscreen</li>
+                </ul>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="candy-land-challenge" tabindex="0" hidden="until-found">
+                <h3 class="tab__title">Keeping the Code Organized</h3>
+                <ul>
+                  <li><b>Challenges: </b>As someone new to Unity, it was overwhelming at first to structure the code in a clean and manageable way. Managing game logic, transitions, and organizing scripts across scenes quickly got messy.</li>
+                  <li><b>Solutions: </b>I followed the in class example to grasp the logic behind the code. While the structure wasn't perfect, the process helped me understand better ways to organize things for my future projects.</li>
+                </ul>
+
+                <h3 class="tab__title">Balancing Visuals and Time</h3>
+                <ul>
+                  <li><b>Challenges: </b>I ended up adding a lot of visual elements, which made it harder to manage and optimize the game within the deadline. I couldn't fine-tune every corner of the gameplay.</li>
+                  <li><b>Solutions: </b>I focused on what mattered most—getting a playable, visually appealing game ready and got it finished. Even though the project took longer than it was supposed to, I was very happy with the result of the parallax that I planned out.</li>
+                </ul>
+              </div>
+            </n-tab>
+            <slide-show class="slideshow">
+              <div class="slide active">
+                <img src="images/projects/unity-candyland-315.webp" srcset="images/projects/unity-candyland-315.webp 315w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="315" height="250" alt="Unity Engine - Candy Land" loading="lazy">
+              </div>
+            </slide-show>
+          </div>
+        </article>
+
+        <article class="project" id="ship-assault" data-type="Game" data-skills="C#" style="--project-color: #1f6e86" hidden>
+          <div class="project__banner">
+            <div class="project__info">
+              <span class="project__type">Game</span>
+              <h2 class="project__title">Ship Assault</h2>
+              <p class="project__intro">Top-down ship battles in waves</p>
+              <ul class="project__tools">
+                <li>Unity</li>
+                <li>C#</li>
+                <li>2D</li>
+              </ul>
+              <div class="project__links">
+                <a href="https://github.com/NgocTo/ShipAssault" target="_blank">Github</a>
+                <a href="https://narynne.itch.io/shipassault" target="_blank">See project</a>
+              </div>
+            </div>
+            <div class="project__image">
+              <img src="images/projects/unity-shipassault-1-1078.webp" srcset="images/projects/unity-shipassault-1-800.webp 800w, images/projects/unity-shipassault-1-1078.webp 1078w" sizes="(width >= 801px) min(765px, 57vw), 92vw" width="1078" height="605" alt="Unity Engine - Ship Assault gameplay" loading="lazy">
+            </div>
+          </div>
+          <div class="project__details">
+            <n-tab class="tab">
+              <div class="tab__links" role="tablist" aria-label="Ship Assault details">
+                <button type="button" class="tab__link" role="tab" id="ship-assault-overview" aria-selected="true">Overview</button>
+                <button type="button" class="tab__link" role="tab" id="ship-assault-feature" aria-selected="false"><span class="tab__extra">MVP </span>Features</button>
+                <button type="button" class="tab__link" role="tab" id="ship-assault-challenge" aria-selected="false">Challenges<span class="tab__extra"> &amp; Solutions</span></button>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="ship-assault-overview" tabindex="0">
+                <p>Unity game project that focuses on 2D control and shooting at enemies.</p>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="ship-assault-feature" tabindex="0" hidden="until-found">
+                <ul>
+                  <li>Player controls ship in a 2D water-based map.</li>
+                  <li>Enemy ships spawn in waves. Player gains points by shooting down the enemy ship.</li>
+                  <li>Player can choose the game's difficulty level, which affects how fast and how many enemy ships appear.</li>
+                  <li>The map layout is carefully designed with details.</li>
+                  <li>Explosion sprites are triggered upon enemy ship destruction.</li>
+                </ul>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="ship-assault-challenge" tabindex="0" hidden="until-found">
+                <h3 class="tab__title">Making the Ship Rotate Smoothly</h3>
+                <ul>
+                  <li><b>Challenges: </b>Initially, making the ship rotate smoothly based on player input was tricky. I wanted the ship to feel responsive but natural, avoiding stiff or awkward movement.</li>
+                  <li><b>Solutions: </b>I watched multiple tutorials on YouTube, and reviewed demo code from class. After trial and error, I implemented a solution that resulted in smooth rotation based on directional input. It really gave the movement a more polished touch.</li>
+                </ul>
+
+                <h3 class="tab__title">Helping Enemy Ships Find Their Way</h3>
+                <ul>
+                  <li><b>Challenges: </b>Due to the stage layout I built, I noticed the gameplay was too easy at certain points even at high difficulty. The enemy ships couldn't navigate around the environment well.</li>
+                  <li><b>Solutions: </b>I tried several online tutorials and AI navigation methods, including Unity's built-in NavMesh and alternative 2D pathfinding solutions. Unfortunately, I couldn't get it fully working before the deadline. After submission, I reached out to my professor, but we didn't get the chance to go through the code. Even though it's unfinished, it's an area I'm motivated to improve in for future projects.</li>
+                </ul>
+              </div>
+            </n-tab>
+            <slide-show class="slideshow">
+              <div class="slide active">
+                <img src="images/projects/unity-shipassault-347.webp" srcset="images/projects/unity-shipassault-347.webp 347w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="347" height="255" alt="Unity Engine - Ship Assault" loading="lazy">
+              </div>
+            </slide-show>
+          </div>
+        </article>
+
+        <article class="project" id="golf-house" data-type="Game" data-skills="C#" style="--project-color: #4c6b34" hidden>
+          <div class="project__banner">
+            <div class="project__info">
+              <span class="project__type">Game</span>
+              <h2 class="project__title">Golf House</h2>
+              <p class="project__intro">First-person golf with traps</p>
+              <ul class="project__tools">
+                <li>Unity</li>
+                <li>C#</li>
+                <li>3D</li>
+              </ul>
+              <div class="project__links">
+                <a href="https://github.com/NgocTo/GolfHouse" target="_blank">Github</a>
+                <a href="https://narynne.itch.io/golfhouse" target="_blank">See project</a>
+              </div>
+            </div>
+            <div class="project__image">
+              <img src="images/projects/unity-golfhouse-1089.webp" srcset="images/projects/unity-golfhouse-800.webp 800w, images/projects/unity-golfhouse-1089.webp 1089w" sizes="(width >= 801px) min(765px, 57vw), 92vw" width="1089" height="564" alt="Unity Engine - Golf House" loading="lazy">
+            </div>
+          </div>
+          <div class="project__details">
+            <n-tab class="tab">
+              <div class="tab__links" role="tablist" aria-label="Golf House details">
+                <button type="button" class="tab__link" role="tab" id="golf-house-overview" aria-selected="true">Overview</button>
+                <button type="button" class="tab__link" role="tab" id="golf-house-feature" aria-selected="false"><span class="tab__extra">MVP </span>Features</button>
+                <button type="button" class="tab__link" role="tab" id="golf-house-challenge" aria-selected="false">Challenges<span class="tab__extra"> &amp; Solutions</span></button>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="golf-house-overview" tabindex="0">
+                <p>Unity game project that focuses on 3D first person view.</p>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="golf-house-feature" tabindex="0" hidden="until-found">
+                <ul>
+                  <li>Player moves around in a 3D environment.</li>
+                  <li>Player needs to hit the golf ball into the flag to clear the stage.</li>
+                  <li>There are obstacles on the way that the ball needs to avoid, or traps that can reset the stage.</li>
+                </ul>
+              </div>
+              <div class="tab__content" role="tabpanel" aria-labelledby="golf-house-challenge" tabindex="0" hidden="until-found">
+                <h3 class="tab__title">Keeping the Scale Realistic</h3>
+                <ul>
+                  <li><b>Challenges: </b>Designing the map took a lot of time because I tend to pick up the small details to fix without focusing on the important features.</li>
+                  <li><b>Solutions: </b>Multiple times, I had to make the decision to cut down on the scale that I initially envisioned in order to meet the deadline. I finished the project in time at the end, however, planning out the scale and the details would definitely help in future projects.</li>
+                </ul>
+
+                <h3 class="tab__title">Testing in a Heavy Scene</h3>
+                <ul>
+                  <li><b>Challenges: </b>Debugging time took tremendously long</li>
+                  <li><b>Solutions: </b>Because of the assets and the amount of objects I put in the scene, it took a lot of time to load and test each change. I could not develop the game as efficiently as I wanted, but I would love to learn more to optimize the workflow in game development in Unity.</li>
+                </ul>
+              </div>
+            </n-tab>
+            <slide-show class="slideshow">
+              <div class="slide active">
+                <img src="images/projects/unity-golfhouse-1-1080.webp" srcset="images/projects/unity-golfhouse-1-800.webp 800w, images/projects/unity-golfhouse-1-1080.webp 1080w" sizes="(width >= 801px) min(565px, 45vw), 85vw" width="1080" height="677" alt="Unity Engine - Golf House gameplay" loading="lazy">
+              </div>
+            </slide-show>
+          </div>
+        </article>
+
+        <div class="roster" role="group" aria-label="Choose a project"></div>
+        <div class="roster__footer">
+          <p>Choose a project<span class="roster__keys">, or use the left and right arrow keys</span></p>
+          <p class="roster__count" role="status"></p>
         </div>
-      </section>
-    </div>
+      </project-select>
+    </section>
   </main>
 
   <footer>
@@ -752,14 +705,6 @@
       <p>© Copyright NgocTo, <span class="footer__year">2026</span>. All rights reserved.</p>
     </div>
   </footer>
-  
-  <!-- JS -->
-  <script src="assets/lib/particles.min.js"></script>
-  <script src="assets/app.js"></script>
-  <script src="assets/footer.js"></script>
-  <script src="assets/scripts.js"></script>
-  <script src="assets/slideshow.js"></script>
-  <script src="assets/tab.js"></script>
   
 </body>
 </html>
