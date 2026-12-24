@@ -23,13 +23,11 @@ customElements.get('n-tab') || customElements.define('n-tab',
         link.setAttribute('aria-selected', i === index);
       });
       this.tabContents.forEach((content, i) => {
-        content.hidden = i === index ? false : 'until-found';
+        setSearchableHidden(content, i !== index);
       });
 
       const selected = this.tabLinks[index];
-      const list = selected.parentElement;
-      const sideSpace = (list.clientWidth - selected.offsetWidth) / 2;
-      list.scrollLeft = selected.offsetLeft - sideSpace;
+      centerInRow(selected.parentElement, selected);
     }
 
     handleKeys (event, index) {

@@ -14,7 +14,6 @@ customElements.get('project-select') || customElements.define('project-select',
 
       // Small screens show the projects as a list, matching the phone styles in projects.css
       this.smallScreen = window.matchMedia('(width < 801px)');
-      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       this.createRoster();
       this.createList();
@@ -73,7 +72,7 @@ customElements.get('project-select') || customElements.define('project-select',
       button.type = 'button';
       button.className = 'roster__item';
       button.innerHTML = `
-        <img src="${project.thumbnail}" alt="" loading="lazy">
+        <span class="roster__image zoom"><img src="${project.thumbnail}" alt="" loading="lazy"></span>
         <span class="roster__name">${project.title}</span>
       `;
       button.addEventListener('click', () => {
@@ -288,16 +287,11 @@ customElements.get('project-select') || customElements.define('project-select',
       // Large screens always show the selected project
       const isListOpen = this.isOpen || !this.smallScreen.matches;
 
-      // Closed projects stay searchable in browsers that support it
-      const closedState = 'onbeforematch' in this ? 'until-found' : true;
-
       this.classList.toggle('open', isListOpen);
       this.projects.forEach(project => {
         const isOpen = isListOpen && project === this.currentProject;
         if (isOpen && project.sections[0].hidden) this.playEntrance(project);
-        project.sections.forEach(section => {
-          section.hidden = isOpen ? false : closedState;
-        });
+        project.sections.forEach(section => setSearchableHidden(section, !isOpen));
         project.element.classList.toggle('open', isOpen);
         project.element.classList.toggle('filtered', !this.isMatch(project));
         project.toggle.setAttribute('aria-expanded', isOpen);
@@ -307,7 +301,7 @@ customElements.get('project-select') || customElements.define('project-select',
 
     // Slides the banner content in. CSS animations do not restart inside searchable hidden content
     playEntrance (project) {
-      if (this.reducedMotion.matches) return;
+      if (reducedMotion.matches) return;
 
       project.element.querySelectorAll('.project__info > *, .project__image img').forEach(item => {
         item.animate(
@@ -342,22 +336,18 @@ customElements.get('project-select') || customElements.define('project-select',
       const color = selected.element.style.getPropertyValue('--project-color');
       this.style.setProperty('--current-color', color);
 
-      this.projects.forEach(project => {
-        project.button.setAttribute('aria-pressed', project === selected);
-      });
+      setPressed(this.projects.map(({ button }) => button), selected.button);
       this.drawLines();
       this.updateList();
       this.scrollToCurrent();
     }
 
     scrollToCurrent () {
-      const { button } = this.currentProject;
-      const sideSpace = (this.roster.clientWidth - button.offsetWidth) / 2;
-      this.roster.scrollLeft = button.offsetLeft - sideSpace;
+      centerInRow(this.roster, this.currentProject.button);
     }
 
     scrollToTop () {
-      window.scrollTo({ top: 0, behavior: this.reducedMotion.matches ? 'instant' : 'smooth' });
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
     }
 
     handleKeys (event) {

@@ -10,7 +10,7 @@ const viewer = document.querySelector('.viewer');
 // ---------- Slideshow ----------
 
 function getSelectedThumbnail() {
-  return document.querySelector('.slide__thumbnail.active');
+  return document.querySelector('.slide__thumbnail[aria-pressed="true"]');
 }
 
 function selectThumbnail(thumbnail) {
@@ -18,6 +18,7 @@ function selectThumbnail(thumbnail) {
   const title = image.dataset.title;
   const subtitle = image.dataset.subtitle;
 
+  mainPicture.srcset = image.srcset;
   mainPicture.src = `images/art/${thumbnail.dataset.name}.jpg`;
   mainPicture.alt = subtitle ? `${title}, ${subtitle}` : title;
   mainPicture.style.objectPosition = image.style.objectPosition;
@@ -25,7 +26,7 @@ function selectThumbnail(thumbnail) {
   document.querySelector('.slide__caption b').textContent = title;
   document.querySelector('.slide__caption span').textContent = subtitle;
 
-  thumbnails.forEach((item) => item.classList.toggle('active', item === thumbnail));
+  setPressed(thumbnails, thumbnail);
   updateAnimation();
 }
 
@@ -45,8 +46,9 @@ thumbnails.forEach((thumbnail) => {
 
 const ANIMATED_ARTWORK = 'couple_meant-to-be';
 const animation = document.querySelector('.slide__video');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const animationToggle = document.querySelector('.slide__toggle');
 let slideshowOnScreen = false;
+let pausedByUser = false;
 
 function canShowAnimation() {
   return getSelectedThumbnail().dataset.name === ANIMATED_ARTWORK && !reducedMotion.matches;
@@ -57,13 +59,31 @@ function updateAnimation() {
     animation.classList.remove('active');
   }
 
-  if (canShowAnimation() && slideshowOnScreen && !viewer.open) {
-    // Autoplay blocked: fall back to still image
-    animation.play().catch(() => {});
+  if (canShowAnimation() && slideshowOnScreen && !viewer.open && !pausedByUser) {
+    animation.play().catch(handleBlockedAutoplay);
   } else {
     animation.pause();
   }
+  updateAnimationToggle();
 }
+
+function updateAnimationToggle() {
+  animationToggle.hidden = !canShowAnimation();
+  animationToggle.classList.toggle('paused', pausedByUser);
+  animationToggle.setAttribute('aria-label', pausedByUser ? 'Play animation' : 'Pause animation');
+}
+
+// Falls back to the still image, and lets the visitor start the animation
+function handleBlockedAutoplay(error) {
+  if (error.name !== 'NotAllowedError') return;
+  pausedByUser = true;
+  updateAnimationToggle();
+}
+
+animationToggle.addEventListener('click', () => {
+  pausedByUser = !pausedByUser;
+  updateAnimation();
+});
 
 animation.addEventListener('playing', () => {
   animation.classList.toggle('active', canShowAnimation());
@@ -89,23 +109,19 @@ const pills = Array.from(document.querySelectorAll('.category__pill'));
 const panels = document.querySelectorAll('.category__content');
 
 function showCategory(category) {
-  panels.forEach((panel) => {
-    panel.hidden = panel.dataset.target !== category;
-  });
+  const isSelected = (button) => button.dataset.trigger === category;
+  const pill = pills.find(isSelected);
 
-  [...tiles, ...pills].forEach((button) => {
-    const isActive = button.dataset.trigger === category;
-    button.classList.toggle('active', isActive);
-    button.setAttribute('aria-pressed', isActive);
-  });
-
-  centerPill(pills.find((pill) => pill.dataset.trigger === category));
+  panels.forEach((panel) => setSearchableHidden(panel, panel.dataset.target !== category));
+  setPressed(tiles, tiles.find(isSelected));
+  setPressed(pills, pill);
+  centerInRow(pillBar, pill, getScrollBehavior());
 }
 
-function centerPill(pill) {
-  const left = pill.offsetLeft - (pillBar.clientWidth - pill.offsetWidth) / 2;
-  pillBar.scrollTo({ left, behavior: 'smooth' });
-}
+// Opens the category when the browser's find in page locates text in it
+panels.forEach((panel) => {
+  panel.addEventListener('beforematch', () => showCategory(panel.dataset.target));
+});
 
 // Sticky pills
 function updateStickyPills() {
@@ -130,7 +146,7 @@ pills.forEach((pill) => {
   pill.addEventListener('click', () => {
     showCategory(pill.dataset.trigger);
     // Scroll to category start
-    document.querySelector('.category__content:not([hidden])').scrollIntoView({ behavior: 'smooth' });
+    document.querySelector('.category__content:not([hidden])').scrollIntoView({ behavior: getScrollBehavior() });
   });
 });
 

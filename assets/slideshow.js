@@ -12,7 +12,7 @@ customElements.get('slide-show') || customElements.define('slide-show',
 
     showSlide (index) {
       this.slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
-      this.thumbnails.forEach((thumbnail, i) => thumbnail.setAttribute('aria-pressed', i === index));
+      setPressed(this.thumbnails, this.thumbnails[index]);
     }
   }
 )

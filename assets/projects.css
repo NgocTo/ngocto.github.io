@@ -2,9 +2,6 @@
 
 /* ---- variables ---- */
 :root {
-  --color-night: #2b2f4c;
-  --color-night-dark: #232642;
-  --color-night-light: #343a63;
   --color-hint: #c9cde4;
   --color-frame: #e9e9ef;
 }
@@ -31,16 +28,8 @@ main {
   margin: 1.5rem auto 3rem;
   background: none;
 }
-main:before {
+main::before {
   display: none;
-}
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 project-select, project-select * {
   box-sizing: border-box;
@@ -62,11 +51,6 @@ project-select :is(a, button):focus-visible {
 /* Shows only the first project until the script is ready, so the page does not jump */
 project-select:not(:defined) .project:not(.open) {
   display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    scroll-behavior: auto;
-  }
 }
 /* ---- end page ---- */
 
@@ -289,13 +273,11 @@ project-select:not(:defined) .project:not(.open) {
   opacity: 0.6;
 }
 /* Same style as the thumbnails on the Hobbies page */
-.roster__item img {
+.roster__image {
   display: block;
-  width: 100%;
   aspect-ratio: 4 / 3;
   border: 3px solid transparent;
   border-radius: var(--radius-medium);
-  object-fit: cover;
 }
 .roster__name {
   display: block;
@@ -310,7 +292,7 @@ project-select:not(:defined) .project:not(.open) {
 .roster__item[aria-pressed="true"] {
   color: var(--color-pink);
 }
-.roster__item[aria-pressed="true"] img {
+.roster__item[aria-pressed="true"] .roster__image {
   border-color: var(--color-pink);
 }
 /* The picture fades more than the name, which stays readable */
@@ -330,8 +312,11 @@ project-select:not(:defined) .project:not(.open) {
   .roster {
     scroll-behavior: smooth;
   }
-  .roster__item, .roster__item img {
-    transition: opacity var(--speed-normal);
+  .roster__item {
+    transition: opacity var(--speed-fast);
+  }
+  .roster__item img {
+    transition: opacity var(--speed-fast), transform var(--speed-slow);
   }
 }
 
@@ -711,12 +696,13 @@ project-select:not(:defined) .project:not(.open) {
     color: var(--color-navy);
   }
   .filter__skills .filter__tag:is(:hover, [aria-pressed="true"]) {
-    border-color: var(--color-pink);
-    color: var(--color-navy-dark);
+    color: var(--color-navy);
     text-decoration: none;
     background-color: var(--color-pink-light);
   }
   .filter__skills .filter__tag[aria-pressed="true"] {
+    border-color: var(--color-pink);
+    color: var(--color-navy-dark);
     background-color: var(--color-pink);
   }
 }

@@ -1,50 +1,45 @@
-// Typewriter effect
-let introText = document.querySelector("#intro-text");
-if (introText != undefined) {
-  setTimeout(()=> {
-    typeWriter("Hello World ", introText, 0);
-  }, 500)
+// ---------- Typewriter effect ----------
+
+const introText = document.querySelector('#intro-text');
+
+function typeWriter(text, container, index = 0) {
+  if (index >= text.length) return;
+
+  container.textContent += text.charAt(index);
+  setTimeout(() => typeWriter(text, container, index + 1), 200);
 }
 
-// Skill progress
-setProgress();
+if (introText && reducedMotion.matches) {
+  introText.textContent = 'Hello World ';
+} else if (introText) {
+  setTimeout(() => typeWriter('Hello World ', introText), 500);
+}
 
-// Scroll animation
-let progressBar = document.querySelector('.timeline__progress');
-let progressPoint = document.querySelector('.timeline__point');
-if (progressBar != undefined) {
-  window.addEventListener('scroll', () => {
-    let scrollTop = window.scrollY;
-    let docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    let progressHeight = (scrollTop / docHeight) * 100;
 
-    progressBar.style.height = `${progressHeight}%`;
-    progressPoint.style.top = `${progressHeight}%`;
+// ---------- Skill progress ----------
+
+// Fills each ring when it scrolls into view
+const progressObserver = new IntersectionObserver((entries) => {
+  entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+    const ring = target.querySelector('.progress');
+    ring.style.setProperty('--progress', ring.dataset.efficiency);
+    progressObserver.unobserve(target);
   });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.progress-container').forEach((container) => progressObserver.observe(container));
+
+
+// ---------- Timeline ----------
+
+// Most browsers move the timeline with CSS. This covers the ones without scroll timelines
+const timeline = document.querySelector('.timeline__progress-container');
+
+function updateTimeline() {
+  const scrollLength = document.documentElement.scrollHeight - window.innerHeight;
+  timeline.style.setProperty('--scroll-progress', window.scrollY / scrollLength);
 }
 
-// Progress ring
-function setProgress() {
-  let progressBars = document.querySelectorAll('.progress');
-  let observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        let progressBar = entry.target.querySelector('.progress');
-        progressBar.style.setProperty('--progress', progressBar.getAttribute('data-efficiency'));
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  progressBars.forEach((progressBar) => observer.observe(progressBar.closest('.progress-container')));
-}
-
-function typeWriter(text, container, i) {
-  if (i < text.length) {
-    container.innerHTML += text.charAt(i);
-    i++;
-    setTimeout(() => {
-      typeWriter(text, container, i);
-    }, 200);
-  }
+if (timeline && !reducedMotion.matches && !CSS.supports('animation-timeline: scroll()')) {
+  window.addEventListener('scroll', updateTimeline, { passive: true });
 }

@@ -68,7 +68,7 @@ particlesJS('particles-js',
         "width": 1
       },
       "move": {
-        "enable": true,
+        "enable": !reducedMotion.matches,
         "speed": 6,
         "direction": "none",
         "random": false,

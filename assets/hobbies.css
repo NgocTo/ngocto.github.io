@@ -2,8 +2,6 @@
 
 /* ---- variables ---- */
 :root {
-  --color-night: #2b2f4c;
-  --color-night-dark: #202338;
   --color-art-text: #e9eaf3;
   --color-placeholder: #e6e7ee;
 
@@ -26,7 +24,7 @@ main {
   background-color: var(--color-night);
   overflow: clip;
 }
-main:before {
+main::before {
   opacity: 0.03;
 }
 main h2 {
@@ -110,18 +108,7 @@ main h2 {
   color: inherit;
   background-color: var(--color-placeholder);
   box-shadow: var(--shadow-card);
-  overflow: hidden;
   cursor: zoom-in;
-}
-.artwork__item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--speed-slow);
-}
-.artwork__item:hover img {
-  transform: scale(1.03);
 }
 .artwork__item:focus-visible, .category__pill:focus-visible, .category__tile:focus-visible {
   outline: 3px solid var(--color-blue);
@@ -209,29 +196,47 @@ main h2 {
 .slide__thumbnail {
   min-width: 0;
   aspect-ratio: 1;
-  border: 2px solid transparent;
+  border-width: 2px;
   border-radius: 9px;
-  padding: 0;
   background-color: var(--color-night-dark);
-  opacity: 0.6;
-  overflow: hidden;
-  cursor: pointer;
-  transition: opacity var(--speed-fast);
-}
-.slide__thumbnail img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.slide__thumbnail:hover, .slide__thumbnail:focus-visible, .slide__thumbnail.active {
-  opacity: 1;
 }
 .slide__thumbnail:focus-visible {
   outline: 3px solid var(--color-white);
 }
-.slide__thumbnail.active {
-  border-color: var(--color-pink);
+
+/* Pause button in the top corner, shaped like the caption */
+.slide__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 0 0 0 var(--radius-medium);
+  padding: 0;
+  color: var(--color-white);
+  background-color: color-mix(in srgb, var(--color-night-dark) 90%, transparent);
+  cursor: pointer;
+}
+.slide__toggle[hidden] {
+  display: none;
+}
+.slide__toggle:hover {
+  color: var(--color-pink);
+}
+.slide__toggle:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: -5px;
+}
+.slide__toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.slide__toggle.paused .slide__pause-icon, .slide__toggle:not(.paused) .slide__play-icon {
+  display: none;
 }
 /* ---- end slideshow ---- */
 
@@ -243,7 +248,11 @@ main h2 {
   border-radius: 0 0 var(--radius-small) var(--radius-small);
   padding: 1rem var(--side-space) 5rem;
   color: var(--color-text);
-  background-color: var(--color-white);
+  background-color: var(--color-page);
+  isolation: isolate;
+}
+.category__container::before {
+  z-index: -1;
 }
 .category__container h2 {
   margin: 0.2rem 0 1rem;
@@ -269,21 +278,12 @@ main h2 {
   font: inherit;
   color: var(--color-white);
   background-color: var(--color-night-dark);
-  overflow: hidden;
   cursor: pointer;
 }
 .category__tile img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   object-position: 50% 25%;
-  transition: transform var(--speed-slow);
 }
-.category__tile:hover img {
-  transform: scale(1.05);
-}
-.category__tile.active {
+.category__tile[aria-pressed="true"] {
   border-color: var(--color-pink-dark);
   box-shadow: 0 0 0 2px var(--color-pink-dark);
 }
@@ -314,7 +314,7 @@ main h2 {
   right: 0;
   width: 36px;
   height: 100%;
-  background: linear-gradient(90deg, transparent, var(--color-white));
+  background: linear-gradient(90deg, transparent, var(--color-page));
   pointer-events: none;
 }
 .category__pills-container.end:after {
@@ -324,7 +324,7 @@ main h2 {
   display: flex;
   gap: 0.45rem;
   padding: 0.55rem 1rem;
-  background-color: var(--color-white);
+  background-color: var(--color-page);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -342,13 +342,13 @@ main h2 {
   font: inherit;
   font-weight: bold;
   color: var(--color-navy);
-  background-color: var(--color-white);
+  background-color: var(--color-page);
   cursor: pointer;
 }
 .category__pill:hover {
   background-color: var(--color-pink-light);
 }
-.category__pill.active {
+.category__pill[aria-pressed="true"] {
   color: var(--color-white);
   background-color: var(--color-navy);
 }
@@ -632,7 +632,7 @@ main h2 {
 /* ---- end artwork viewer ---- */
 
 /* ---- laptop ---- */
-@media screen and (min-width: 768px) {
+@media (width >= 768px) {
   :root {
     --artwork-gap: 12px;
   }
@@ -786,7 +786,7 @@ main h2 {
 }
 
 /* ---- desktop ---- */
-@media screen and (min-width: 1045px) {
+@media (width >= 1045px) {
   .category__tiles {
     grid-template-columns: repeat(8, 1fr);
   }

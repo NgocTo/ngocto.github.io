@@ -9,44 +9,45 @@
   <meta name="keywords" content="Shopify,HTML,CSS,JavaScript,TypeScript,React,GraphQL,C#,ASP.NET,SQL,NoSQL">
   <meta name="copyright" content="2019">
 
-  <title>Ngoc To</title>
+  <title>Ngoc To | Software Developer</title>
   
   <link rel="icon" href="images/favicon.ico">
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200;400&family=Lato:wght@400;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
   <!-- CSS -->
   <link rel="stylesheet" href="assets/styles.css" media="all">
+  <!-- JS -->
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/lib/particles.min.js"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="assets/scripts.js"></script>
   
 </head>
 <body>
   <!-- particles.js container -->
-  <div id="particles-js"></div>
+  <div id="particles-js" aria-hidden="true"></div>
   <header>
-    <h1 class="d-none">Ngoc To</h1>
-    <nav>
-      <h2 class="d-none">Main Navigation</h2>
+    <nav aria-label="Main navigation">
       <ul class="hover-effect">
-        <li><a href="./">Home</a></li>
+        <li><a href="./" aria-current="page">Home</a></li>
         <li><a href="./projects.html">Projects</a></li>
         <li><a href="./hobbies.html">Hobbies</a></li>
-        <li><a href="./about">About</a></li>
+        <li><a href="./about.html">About</a></li>
       </ul>
     </nav>
   </header>
-  <section id="banner">
-    <h2 class="d-none">Banner</h2>
-    <div id="intro-text"></div>
-  </section>
+  <div id="banner">
+    <div id="intro-text" aria-hidden="true"></div>
+  </div>
   <main>
+    <h1 class="visually-hidden">Ngoc To</h1>
     <div class="wrap">
       
       <div class="profile__container">
         <div class="profile__image-container">
-          <img id="logo" src="images/logo.svg" alt="Ngoc's logo">
+          <img id="logo" src="images/logo.svg" alt="Ngoc's logo" width="110" height="120">
         </div>
       </div>
       <section id="profile" class="card">
@@ -114,10 +115,11 @@
         
       <section id="skills">
         <div class="card">
+          <h2 class="visually-hidden">Skills</h2>
           <h3>Primary</h3>
           <div class="skill__container">
             <div class="skill__item">
-              <div class="progress-container" role="presentation">
+              <div class="progress-container">
                 <svg viewBox="0 0 100 100" class="progress-circle" aria-hidden="true">
                   <circle cx="50" cy="50" r="45" class="progress" data-efficiency="0.9"/>
                 </svg>
@@ -131,7 +133,7 @@
               <p class="skill__info"><b>Shopify</b>Apps, themes &amp; POS migration</p>
             </div>
             <div class="skill__item">
-              <div class="progress-container" role="presentation">
+              <div class="progress-container">
                 <svg viewBox="0 0 100 100" class="progress-circle" aria-hidden="true">
                   <circle cx="50" cy="50" r="45" class="progress" data-efficiency="0.9"/>
                 </svg>
@@ -145,7 +147,7 @@
               <p class="skill__info"><b>Workflow integration</b>Stores, tools &amp; GraphQL APIs</p>
             </div>
             <div class="skill__item">
-              <div class="progress-container" role="presentation">
+              <div class="progress-container">
                 <svg viewBox="0 0 100 100" class="progress-circle" aria-hidden="true">
                   <circle cx="50" cy="50" r="45" class="progress" data-efficiency="0.95"/>
                 </svg>
@@ -173,24 +175,24 @@
 
   <footer>
     <div class="footer__container">
-      <nav>
+      <nav aria-label="Contact">
         <ul>
             <li>
-              <a href="mailto:baongoc1308@gmail.com" aria-label="mail">
+              <a href="mailto:baongoc1308@gmail.com" aria-label="Email">
                 <svg class="icon" aria-hidden="true" focusable="false">
                   <use href="images/icons.svg?v=2#icon-mail"></use>
                 </svg>
               </a>
             </li>
             <li>
-              <a href="https://github.com/NgocTo" aria-label="github">
+              <a href="https://github.com/NgocTo" aria-label="GitHub">
                 <svg class="icon icon-social" aria-hidden="true" focusable="false">
                   <use href="images/icons.svg?v=2#icon-github"></use>
                 </svg>
               </a>
             </li>
             <li>
-              <a href="https://www.linkedin.com/in/ngoc-to" aria-label="linkedin">
+              <a href="https://www.linkedin.com/in/ngoc-to" aria-label="LinkedIn">
                 <svg class="icon icon-social" aria-hidden="true" focusable="false">
                   <use href="images/icons.svg?v=2#icon-linkedin"></use>
                 </svg>
@@ -201,12 +203,6 @@
       <p>© Copyright NgocTo, <span class="footer__year">2026</span>. All rights reserved.</p>
     </div>
   </footer>
-  
-  <!-- JS -->
-  <script src="assets/lib/particles.min.js"></script>
-  <script src="assets/app.js"></script>
-  <script src="assets/footer.js"></script>
-  <script src="assets/scripts.js"></script>
   
 </body>
 </html>
