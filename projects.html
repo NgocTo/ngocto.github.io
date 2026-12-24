@@ -132,28 +132,40 @@
                 </div>
                 <div class="tab__content" data-target="challenge">
                   <h5 class="tab__title">Turning a Drawing into Map Data</h5>
-                  <p><b>Challenges: </b>We first asked the school for the interior plans, but there were too many of them and the structures were too complex to use. The public campus map was simpler, but it was full of extra elements, and its shapes had no real-world coordinates.</p>
-                  <p><b>Solutions: </b>I switched to the public map and tried various ways to clean it up until I had only the layers we needed. I also proposed using QGIS with PostgreSQL, which is how we got real-world locations into the project. I then cleaned up the room blocks and landmarks our team had mapped so they lined up with the map. The result covers 19 buildings, 88 room blocks and 43 landmarks. The app draws the map from this data, and the same data was used to seed the PostGIS database.</p>
+                  <ul>
+                    <li><b>Challenges: </b>We first asked the school for the interior plans, but there were too many of them and the structures were too complex to use. The public campus map was simpler, but it was full of extra elements, and its shapes had no real-world coordinates.</li>
+                    <li><b>Solutions: </b>I switched to the public map and tried various ways to clean it up until I had only the layers we needed. I also proposed using QGIS with PostgreSQL, which is how we got real-world locations into the project. I then cleaned up the room blocks and landmarks our team had mapped so they lined up with the map. The result covers 19 buildings, 88 room blocks and 43 landmarks. The app draws the map from this data, and the same data was used to seed the PostGIS database.</li>
+                  </ul>
 
                   <h5 class="tab__title">Making the Route Easy to Read</h5>
-                  <p><b>Challenges: </b>We first planned to use different colours for the indoor and outdoor parts of a route. On a map that is already colour-coded, that would be hard to read, especially for colour-blind users or on a phone in sunlight.</p>
-                  <p><b>Solutions: </b>I used line styles instead of colours: solid for outdoor, dashed for indoor, and dotted for the walk to the nearest point. I also softened the building colours and faded the base map, so the route stands out.</p>
+                  <ul>
+                    <li><b>Challenges: </b>We first planned to use different colours for the indoor and outdoor parts of a route. On a map that is already colour-coded, that would be hard to read, especially for colour-blind users or on a phone in sunlight.</li>
+                    <li><b>Solutions: </b>I used line styles instead of colours: solid for outdoor, dashed for indoor, and dotted for the walk to the nearest point. I also softened the building colours and faded the base map, so the route stands out.</li>
+                  </ul>
 
                   <h5 class="tab__title">Fitting Everything on a Small Screen</h5>
-                  <p><b>Challenges: </b>The route form, recent trips, route details and place details all needed space, but on a phone they would cover the map.</p>
-                  <p><b>Solutions: </b>I compared several mockups for each part before building them. The form collapses into a small bar when it's not in use, and details open in a pull-up drawer that can be pulled down to a short preview. I replaced the drawer's close button with a Go button, because tapping the map already closes it. Recent trips are a short list inside the form, so one tap repeats the whole trip.</p>
+                  <ul>
+                    <li><b>Challenges: </b>The route form, recent trips, route details and place details all needed space, but on a phone they would cover the map.</li>
+                    <li><b>Solutions: </b>I compared several mockups for each part before building them. The form collapses into a small bar when it's not in use, and details open in a pull-up drawer that can be pulled down to a short preview. I replaced the drawer's close button with a Go button, because tapping the map already closes it. Recent trips are a short list inside the form, so one tap repeats the whole trip.</li>
+                  </ul>
 
                   <h5 class="tab__title">Deciding What to Show First</h5>
-                  <p><b>Challenges: </b>Routes and places started with the same layout, with the building name as the title. It worked for a building, but not for a route.</p>
-                  <p><b>Solutions: </b>I separated them by what the user wants to know. A route starts with the walking time and distance, while a place starts with its name and location.</p>
+                  <ul>
+                    <li><b>Challenges: </b>Routes and places started with the same layout, with the building name as the title. It worked for a building, but not for a route.</li>
+                    <li><b>Solutions: </b>I separated them by what the user wants to know. A route starts with the walking time and distance, while a place starts with its name and location.</li>
+                  </ul>
 
                   <h5 class="tab__title">Making Landmarks Visible but Not Distracting</h5>
-                  <p><b>Challenges: </b>The outlined icons I liked best looked too weak on the map, and their colours washed out in dark mode. With 43 landmarks, the map also got crowded.</p>
-                  <p><b>Solutions: </b>I kept the outlined style, but thickened the lines and gave each type its own background colour, which turns solid when selected. When the map is zoomed out, the icons become small coloured dots.</p>
+                  <ul>
+                    <li><b>Challenges: </b>The outlined icons I liked best looked too weak on the map, and their colours washed out in dark mode. With 43 landmarks, the map also got crowded.</li>
+                    <li><b>Solutions: </b>I kept the outlined style, but thickened the lines and gave each type its own background colour, which turns solid when selected. When the map is zoomed out, the icons become small coloured dots.</li>
+                  </ul>
 
                   <h5 class="tab__title">One Design for Many Features</h5>
-                  <p><b>Challenges: </b>Four people were building features at the same time, and every screen had to work on both a phone and a desktop.</p>
-                  <p><b>Solutions: </b>I set up reusable components that everyone could build with. For example, my teammates used my blueprint background and logo title for the landing, login and 404 pages, and my chips and icons for the landmark filters.</p>
+                  <ul>
+                    <li><b>Challenges: </b>Four people were building features at the same time, and every screen had to work on both a phone and a desktop.</li>
+                    <li><b>Solutions: </b>I set up reusable components that everyone could build with. For example, my teammates used my blueprint background and logo title for the landing, login and 404 pages, and my chips and icons for the landmark filters.</li>
+                  </ul>
                 </div>
               </n-tab>
             </div>
@@ -210,8 +222,8 @@
                   <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
                 </div>
                 <div class="tab__content active" data-target="overview">
-                  <p>This project is a basic <b>Help Desk website</b> that allows for employee and reports management. It was developed to practice the <b>Model-View-Controller (MVC) architecture</b> in ASP.NET Core while integrating <b>asynchronous JavaScript</b> for dynamic interactions.</p>
-                  <p>The project is deployed on <b>Microsoft Azure</b>.</p>
+                  <p>This project is a basic Help Desk website that allows for employee and reports management. It was developed to practice the Model-View-Controller (MVC) architecture in ASP.NET Core while integrating asynchronous JavaScript for dynamic interactions.</p>
+                  <p>The project is deployed on Microsoft Azure.</p>
                 </div>
                 <div class="tab__content" data-target="feature">
                   <ul>
@@ -223,12 +235,16 @@
                 </div>
                 <div class="tab__content" data-target="challenge">
                   <h5 class="tab__title">Understanding Syntax and Learning by Doing</h5>
-                  <p><b>Challenges: </b>Since it had been about five years since I last worked on a C# project, I did not remember the syntax and and the project was totally a relearning process. Furthermore, at that time, I didn't have the core programming knowledge necessary for working with frameworks like ASP.NET.</p>
-                  <p><b>Solutions: </b>To overcome this, I re-familiarized myself with ASP.NET by building the project step by step, typing out code line by line and referencing official documentation whenever I encountered parts I didn't understand. This approach helped me <b>rebuild my programming fundamentals with the ASP.NET framework</b> and <b>strengthen my understanding of its structure.</b></p>
+                  <ul>
+                    <li><b>Challenges: </b>Since it had been about five years since I last worked on a C# project, I did not remember the syntax and and the project was totally a relearning process. Furthermore, at that time, I didn't have the core programming knowledge necessary for working with frameworks like ASP.NET.</li>
+                    <li><b>Solutions: </b>To overcome this, I re-familiarized myself with ASP.NET by building the project step by step, typing out code line by line and referencing official documentation whenever I encountered parts I didn't understand. This approach helped me rebuild my programming fundamentals with the ASP.NET framework and strengthen my understanding of its structure.</li>
+                  </ul>
                   
                   <h5 class="tab__title">Implementing Authentication Beyond Course Requirements</h5>
-                  <p><b>Challenges: </b>Wanting to challenge myself further, I decided to implement user authentication - a feature not required by the course. Working with OAuth login was overwhelming, and the biggest issue was me being afraid of breaking the project structure.</p>
-                  <p><b>Solutions: </b>To tackle this, I sought guidance from my professor, who helped me understand the necessary configurations with namespace. With this support, I successfully added a basic user account flow. Eventually, I managed to integrate <b>Google OAuth login</b> into the project</p>
+                  <ul>
+                    <li><b>Challenges: </b>Wanting to challenge myself further, I decided to implement user authentication - a feature not required by the course. Working with OAuth login was overwhelming, and the biggest issue was me being afraid of breaking the project structure.</li>
+                    <li><b>Solutions: </b>To tackle this, I sought guidance from my professor, who helped me understand the necessary configurations with namespace. With this support, I successfully added a basic user account flow. Eventually, I managed to integrate Google OAuth login into the project</li>
+                  </ul>
                   <p>Even though I couldn't implement other platforms like Twitter, Instagram, or Facebook due to more complex approval processes, researching different OAuth workflows for various platforms was a valuable learning experience.</p>
                 </div>
               </n-tab>
@@ -289,7 +305,7 @@
                   <div class="tab__link" data-trigger="challenge">Challenges & Solutions</div>
                 </div>
                 <div class="tab__content active" data-target="overview">
-                  <p>This group project, combining skills from both our Programming and Project Management classes, aimed to analyze and improve the existing Kirkland District Hospital website. In the project planning phase, we identified key flaws of the current website and the work flow, including difficulty to use the hospital services, lack of staff-patient interaction, poor UI, and workflow inefficiencies. As a result, we implemented targeted improvements to <b>enhance the website's functionality, usability, and overall efficiency</b>, applying both technical and strategic project management principles.</p>
+                  <p>This group project, combining skills from both our Programming and Project Management classes, aimed to analyze and improve the existing Kirkland District Hospital website. In the project planning phase, we identified key flaws of the current website and the work flow, including difficulty to use the hospital services, lack of staff-patient interaction, poor UI, and workflow inefficiencies. As a result, we implemented targeted improvements to enhance the website's functionality, usability, and overall efficiency, applying both technical and strategic project management principles.</p>
                 </div>
                 <div class="tab__content" data-target="feature">
                   <ul>
@@ -306,8 +322,10 @@
                   <p>I'm responsible for the Staff and Patient portal, as well as the Testimonial feature in this project.</p>
                 </div>
                 <div class="tab__content" data-target="challenge">
-                  <p><b>Challenges: </b>As a foreign student and being new to programming, I initially struggled with understanding technical concepts and implementing complex features.</p>
-                  <p><b>Solutions: </b>To overcome this, I openly communicated with my teammates and took on basic feature development tasks while actively learning more about how to code from them. On the other hand, I actively contributed in wireframing and design to the project, ensuring a balanced and collaborative effort.</p>
+                  <ul>
+                    <li><b>Challenges: </b>As a foreign student and being new to programming, I initially struggled with understanding technical concepts and implementing complex features.</li>
+                    <li><b>Solutions: </b>To overcome this, I openly communicated with my teammates and took on basic feature development tasks while actively learning more about how to code from them. On the other hand, I actively contributed in wireframing and design to the project, ensuring a balanced and collaborative effort.</li>
+                  </ul>
                 </div>
               </n-tab>
             </div>
@@ -344,8 +362,10 @@
                   </ul>
                 </div>
                 <div class="tab__content" data-target="challenge">
-                  <p><b>Challenges: </b>One of the biggest challenges in this project was coding the shapes themselves. Creating precise shapes with only CSS took a lot of trial and error</p>
-                  <p><b>Solutions: </b>To manage this, I tackled the project piece by piece, coding each element patiently. For the shapes I couldn't quite get right with CSS alone, I used actual images as a workaround. In the end, I was able to complete everything on time.</p>
+                  <ul>
+                    <li><b>Challenges: </b>One of the biggest challenges in this project was coding the shapes themselves. Creating precise shapes with only CSS took a lot of trial and error</li>
+                    <li><b>Solutions: </b>To manage this, I tackled the project piece by piece, coding each element patiently. For the shapes I couldn't quite get right with CSS alone, I used actual images as a workaround. In the end, I was able to complete everything on time.</li>
+                  </ul>
                   <p>Despite the challenges, I found the process really fun. One of my favorite parts of the project is the sky animation — the sky colour changes dynamically based on the position of the sun.</p>
                 </div>
               </n-tab>
@@ -395,10 +415,17 @@
                   </ul>
                 </div>
                 <div class="tab__content" data-target="challenge">
-                  <p><b>Challenges: </b>As someone new to Unity, it was overwhelming at first to structure the code in a clean and manageable way. Managing game logic, transitions, and organizing scripts across scenes quickly got messy.</p>
-                  <p><b>Solutions: </b>I followed the in class example to grasp the logic behind the code. While the structure wasn't perfect, the process helped me understand better ways to organize things for my future projects.</p>
-                  <p><b>Challenges: </b>I ended up adding a lot of visual elements, which made it harder to manage and optimize the game within the deadline. I couldn't fine-tune every corner of the gameplay.</p>
-                  <p><b>Solutions: </b>I focused on what mattered most—getting a playable, visually appealing game ready and got it finished. Even though the project took longer than it was supposed to, I was very happy with the result of the parallax that I planned out.</p>
+                  <h5 class="tab__title">Keeping the Code Organized</h5>
+                  <ul>
+                    <li><b>Challenges: </b>As someone new to Unity, it was overwhelming at first to structure the code in a clean and manageable way. Managing game logic, transitions, and organizing scripts across scenes quickly got messy.</li>
+                    <li><b>Solutions: </b>I followed the in class example to grasp the logic behind the code. While the structure wasn't perfect, the process helped me understand better ways to organize things for my future projects.</li>
+                  </ul>
+
+                  <h5 class="tab__title">Balancing Visuals and Time</h5>
+                  <ul>
+                    <li><b>Challenges: </b>I ended up adding a lot of visual elements, which made it harder to manage and optimize the game within the deadline. I couldn't fine-tune every corner of the gameplay.</li>
+                    <li><b>Solutions: </b>I focused on what mattered most—getting a playable, visually appealing game ready and got it finished. Even though the project took longer than it was supposed to, I was very happy with the result of the parallax that I planned out.</li>
+                  </ul>
                 </div>
               </n-tab>
             </div>
@@ -442,11 +469,17 @@
                   </ul>
                 </div>
                 <div class="tab__content" data-target="challenge">
-                  <p><b>Challenges: </b>Initially, making the ship rotate smoothly based on player input was tricky. I wanted the ship to feel responsive but natural, avoiding stiff or awkward movement.</p>
-                  <p><b>Solutions: </b>I watched multiple tutorials on YouTube, and reviewed demo code from class. After trial and error, I implemented a solution that resulted in smooth rotation based on directional input. It really gave the movement a more polished touch.</p>
-                  
-                  <p><b>Challenges: </b>Due to the stage layout I built, I noticed the gameplay was too easy at certain points even at high difficulty. The enemy ships couldn't navigate around the environment well.</p>
-                  <p><b>Solutions: </b>I tried several online tutorials and AI navigation methods, including Unity's built-in NavMesh and alternative 2D pathfinding solutions. Unfortunately, I couldn't get it fully working before the deadline. After submission, I reached out to my professor, but we didn't get the chance to go through the code. Even though it's unfinished, it's an area I'm motivated to improve in for future projects.</p>
+                  <h5 class="tab__title">Making the Ship Rotate Smoothly</h5>
+                  <ul>
+                    <li><b>Challenges: </b>Initially, making the ship rotate smoothly based on player input was tricky. I wanted the ship to feel responsive but natural, avoiding stiff or awkward movement.</li>
+                    <li><b>Solutions: </b>I watched multiple tutorials on YouTube, and reviewed demo code from class. After trial and error, I implemented a solution that resulted in smooth rotation based on directional input. It really gave the movement a more polished touch.</li>
+                  </ul>
+
+                  <h5 class="tab__title">Helping Enemy Ships Find Their Way</h5>
+                  <ul>
+                    <li><b>Challenges: </b>Due to the stage layout I built, I noticed the gameplay was too easy at certain points even at high difficulty. The enemy ships couldn't navigate around the environment well.</li>
+                    <li><b>Solutions: </b>I tried several online tutorials and AI navigation methods, including Unity's built-in NavMesh and alternative 2D pathfinding solutions. Unfortunately, I couldn't get it fully working before the deadline. After submission, I reached out to my professor, but we didn't get the chance to go through the code. Even though it's unfinished, it's an area I'm motivated to improve in for future projects.</li>
+                  </ul>
                 </div>
               </n-tab>
             </div>
@@ -488,11 +521,17 @@
                   </ul>
                 </div>
                 <div class="tab__content" data-target="challenge">
-                  <p><b>Challenges: </b>Designing the map took a lot of time because I tend to pick up the small details to fix without focusing on the important features.</p>
-                  <p><b>Solutions: </b>Multiple times, I had to make the decision to cut down on the scale that I initially envisioned in order to meet the deadline. I finished the project in time at the end, however, planning out the scale and the details would definitely help in future projects.</p>
-                  
-                  <p><b>Challenges: </b>Debugging time took tremendously long</p>
-                  <p><b>Solutions: </b>Because of the assets and the amount of objects I put in the scene, it took a lot of time to load and test each change. I could not develop the game as efficiently as I wanted, but I would love to learn more to optimize the workflow in game development in Unity.</p>
+                  <h5 class="tab__title">Keeping the Scale Realistic</h5>
+                  <ul>
+                    <li><b>Challenges: </b>Designing the map took a lot of time because I tend to pick up the small details to fix without focusing on the important features.</li>
+                    <li><b>Solutions: </b>Multiple times, I had to make the decision to cut down on the scale that I initially envisioned in order to meet the deadline. I finished the project in time at the end, however, planning out the scale and the details would definitely help in future projects.</li>
+                  </ul>
+
+                  <h5 class="tab__title">Testing in a Heavy Scene</h5>
+                  <ul>
+                    <li><b>Challenges: </b>Debugging time took tremendously long</li>
+                    <li><b>Solutions: </b>Because of the assets and the amount of objects I put in the scene, it took a lot of time to load and test each change. I could not develop the game as efficiently as I wanted, but I would love to learn more to optimize the workflow in game development in Unity.</li>
+                  </ul>
                 </div>
               </n-tab>
             </div>
@@ -531,8 +570,10 @@
                   </ul>
                 </div>
                 <div class="tab__content" data-target="challenge">
-                  <p><b>Challenges: </b></p>
-                  <p><b>Solutions: </b></b></p>
+                  <ul>
+                    <li><b>Challenges: </b></li>
+                    <li><b>Solutions: </b></li>
+                  </ul>
                 </div>
                 
               </n-tab>
